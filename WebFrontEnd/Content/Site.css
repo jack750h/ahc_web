@@ -2,19 +2,23 @@
 
 :root {
     /*    --sitecolor: #AF0005;*/
-    --sitecolor: #db4549;
-/*    --sitecolor-dark: #7a0003;*/
-    --sitecolor-dark: #b23438;
+    --sitecolor: #35a8ff;
+    /*    --sitecolor-dark: #7a0003;*/
+    --sitecolor-dark: #35a8ff;
 }
 
 [data-bs-theme="dark"] {
-    --bs-body-bg: #121212;
-    --bs-body-color: #ffffff;
+    /*    --bs-body-bg: #121212;
+    --bs-body-color: #ffffff;*/
+    --bs-body-bg: #b23438;
+    --bs-body-color: #b23438;
 }
 
 [data-bs-theme="light"] {
-    --bs-body-bg: #ffffff;
-    --bs-body-color: #212529;
+    /*    --bs-body-bg: #030303;
+    --bs-body-color: #212529;*/
+    --bs-body-bg: #b23438;
+    --bs-body-color: #b23438;
 }
 
 body {
