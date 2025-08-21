@@ -206,15 +206,10 @@
   </ItemGroup>
   <ItemGroup>
     <Compile Include="App_Start\RouteConfig.cs" />
-    <Compile Include="Controllers\AttendanceController.cs" />
-    <Compile Include="Controllers\CostingController.cs" />
-    <Compile Include="Controllers\DashboardController.cs" />
+    <Compile Include="Controllers\ClientController.cs" />
     <Compile Include="Controllers\ErrorController.cs" />
     <Compile Include="Controllers\HomeController.cs" />
-    <Compile Include="Controllers\LabourController.cs" />
     <Compile Include="Controllers\AccountController.cs" />
-    <Compile Include="Controllers\PayrollController.cs" />
-    <Compile Include="Controllers\ScanController.cs" />
     <Compile Include="Controllers\SetupController.cs" />
     <Compile Include="Global.asax.cs">
       <DependentUpon>Global.asax</DependentUpon>
@@ -222,11 +217,6 @@
     <Compile Include="Properties\AssemblyInfo.cs" />
     <Compile Include="SqlServerTypes\Loader.cs" />
     <Compile Include="Startup.cs" />
-    <Compile Include="TTEKSQLDataSet.Designer.cs">
-      <AutoGen>True</AutoGen>
-      <DesignTime>True</DesignTime>
-      <DependentUpon>TTEKSQLDataSet.xsd</DependentUpon>
-    </Compile>
     <Compile Include="Utilities\EnumHelpers.cs" />
     <Compile Include="Utilities\SessionHelpers.cs" />
     <Compile Include="Utilities\UserIdentityHelpers.cs" />
@@ -240,105 +230,17 @@
     <Content Include="Views\Home\Index.cshtml" />
     <Content Include="Scripts\jquery-3.6.0.slim.min.map" />
     <Content Include="Scripts\jquery-3.6.0.min.map" />
-    <Content Include="Views\Attendance\Index.cshtml" />
-    <Content Include="TTEKSQLDataSet.xsc">
-      <DependentUpon>TTEKSQLDataSet.xsd</DependentUpon>
-    </Content>
-    <None Include="TTEKSQLDataSet.xsd">
-      <Generator>MSDataSetGenerator</Generator>
-      <LastGenOutput>TTEKSQLDataSet.Designer.cs</LastGenOutput>
-      <SubType>Designer</SubType>
-    </None>
-    <Content Include="TTEKSQLDataSet.xss">
-      <DependentUpon>TTEKSQLDataSet.xsd</DependentUpon>
-    </Content>
-    <Content Include="Views\Attendance\AttendanceReport.cshtml" />
-    <Content Include="Views\Attendance\WeeklyAttendanceReport.cshtml" />
-    <Content Include="Views\Attendance\AttendanceReportDateRange.cshtml" />
-    <Content Include="Views\Attendance\AttendanceReportByDateRange.cshtml" />
     <Content Include="Views\Account\NoPermission.cshtml" />
-    <Content Include="Views\Attendance\EditAttendanceRecord.cshtml" />
-    <Content Include="Views\Attendance\StatusList.cshtml" />
-    <Content Include="Views\Attendance\AddNewStatus.cshtml" />
-    <Content Include="Views\Attendance\EditEmployeeAttendance.cshtml" />
-    <Content Include="Views\Attendance\IndividualAttendanceList.cshtml" />
-    <Content Include="Views\Attendance\AttendanceReportByDay.cshtml" />
-    <Content Include="Views\Attendance\AttendanceReportByDate.cshtml" />
-    <Content Include="Views\Attendance\AttendanceReportByWeek.cshtml" />
-    <Content Include="Views\Attendance\WeeklyAttendanceReportByWeek.cshtml" />
-    <Content Include="Views\Attendance\EditStatus.cshtml" />
-    <Content Include="Views\Attendance\CreateAccount.cshtml" />
-    <Content Include="Views\Attendance\IndividualAttendanceReport.cshtml" />
-    <Content Include="Views\Attendance\IndividualAttendanceReportDisplay.cshtml" />
-    <Content Include="Views\Costing\Index.cshtml" />
-    <Content Include="Views\Costing\CostingReport.cshtml" />
-    <Content Include="Views\Labour\Index.cshtml" />
-    <Content Include="Views\Labour\LabourReport.cshtml" />
-    <Content Include="Views\Payroll\Index.cshtml" />
-    <Content Include="Views\Payroll\PayrollReport.cshtml" />
-    <Content Include="Views\Payroll\PayrollReportPickFunction.cshtml" />
-    <Content Include="Views\Attendance\ReportScheduleAdjustment.cshtml" />
-    <Content Include="Views\Attendance\ScheduleAdjustmentAgain.cshtml" />
-    <Content Include="Views\Attendance\ScheduleAdjustment.cshtml" />
-    <Content Include="Views\Attendance\Testt.cshtml" />
-    <Content Include="Views\Scan\Index.cshtml" />
-    <Content Include="Views\Scan\DateEmplSelect.cshtml" />
-    <Content Include="Views\Scan\ViewRawScans.cshtml" />
-    <Content Include="Views\Scan\EditRawScan.cshtml" />
-    <Content Include="Views\Scan\AddRawScan.cshtml" />
-    <Content Include="Views\Scan\GroupDateSelect.cshtml" />
-    <Content Include="Views\Scan\GroupViewRawScans.cshtml" />
-    <Content Include="Views\Scan\GroupAddRawScan.cshtml" />
-    <Content Include="Views\Scan\GroupEditRawScans.cshtml" />
-    <Content Include="Views\Scan\GroupEditRawScan.cshtml" />
-    <Content Include="Views\Scan\GroupDeleteRawScans.cshtml" />
-    <Content Include="Views\Scan\GetLatestInfo.cshtml" />
-    <Content Include="Views\Scan\ScanExceptions.cshtml" />
     <Content Include="Views\Setup\Index.cshtml" />
-    <Content Include="Views\Setup\ViewJobs.cshtml" />
-    <Content Include="Views\Setup\ViewDepartments.cshtml" />
-    <Content Include="Views\Setup\ViewPayRates.cshtml" />
-    <Content Include="Views\Setup\ViewEmployees.cshtml" />
-    <Content Include="Views\Setup\EditPayRate.cshtml" />
-    <Content Include="Views\Setup\AddPayRate.cshtml" />
-    <Content Include="Views\Setup\EditJob.cshtml" />
-    <Content Include="Views\Setup\AddJob.cshtml" />
-    <Content Include="Views\Setup\EditDepartment.cshtml" />
-    <Content Include="Views\Setup\AddDepartment.cshtml" />
-    <Content Include="Views\Setup\EditEmployee.cshtml" />
-    <Content Include="Views\Setup\AddEmployee.cshtml" />
-    <Content Include="Views\Setup\AddCard.cshtml" />
-    <Content Include="Views\Setup\ViewCards.cshtml" />
-    <Content Include="Views\Setup\ViewLocations.cshtml" />
-    <Content Include="Views\Setup\EditLocation.cshtml" />
-    <Content Include="Views\Setup\AddLocation.cshtml" />
-    <Content Include="Views\Setup\ViewShifts.cshtml" />
-    <Content Include="Views\Setup\AddShift.cshtml" />
-    <Content Include="Views\Setup\EditShift.cshtml" />
-    <Content Include="Views\Setup\ViewSupervisors.cshtml" />
-    <Content Include="Views\Setup\AddSupervisor.cshtml" />
-    <Content Include="Views\Payroll\SelectPayWeek.cshtml" />
-    <Content Include="Views\Payroll\PayrollReportDisplay.cshtml" />
-    <Content Include="Views\Payroll\DisplayPayrollReport.cshtml" />
-    <Content Include="Views\Payroll\SelectDay.cshtml" />
-    <Content Include="Views\Labour\SelectDay.cshtml" />
-    <Content Include="Views\Labour\DisplayLabourReport.cshtml" />
-    <Content Include="Views\Scan\GetScanQueue.cshtml" />
-    <Content Include="Views\Scan\DiagnosticMenu.cshtml" />
-    <Content Include="Views\Scan\DiagnosticDisplay.cshtml" />
-    <Content Include="Views\Setup\EmployeeCardRegistration.cshtml" />
     <Content Include="Views\Shared\DisplayTemplates\Enabled.cshtml" />
-    <Content Include="Views\Error\Index.cshtml" />
-    <Content Include="Views\Error\NotFound.cshtml" />
-    <Content Include="Views\Error\ServerError.cshtml" />
     <Content Include="Views\Shared\_StatusMessage.cshtml" />
     <Content Include="Views\Account\ViewAccounts.cshtml" />
     <Content Include="Views\Account\AddAccount.cshtml" />
     <Content Include="Views\Account\EditAccount.cshtml" />
     <Content Include="Views\Shared\_Calendar.cshtml" />
     <Content Include="Views\Shared\_EmployeeList.cshtml" />
-    <Content Include="Views\Dashboard\Index.cshtml" />
     <Content Include="Views\Shared\_HoursCardList.cshtml" />
+    <Content Include="Views\Client\ClientProfile.cshtml" />
     <None Include="Web.Debug.config">
       <DependentUpon>Web.config</DependentUpon>
     </None>

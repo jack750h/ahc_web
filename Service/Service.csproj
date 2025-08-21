@@ -42,15 +42,10 @@
     <Reference Include="System.Xml" />
   </ItemGroup>
   <ItemGroup>
-    <Compile Include="AttendanceService.cs" />
-    <Compile Include="CostingService.cs" />
-    <Compile Include="DashboardService.cs" />
-    <Compile Include="LabourService.cs" />
     <Compile Include="AccountService.cs" />
+    <Compile Include="ClientService.cs" />
     <Compile Include="LookupsService.cs" />
-    <Compile Include="PayrollService.cs" />
     <Compile Include="Properties\AssemblyInfo.cs" />
-    <Compile Include="ScanService.cs" />
     <Compile Include="SetupService.cs" />
   </ItemGroup>
   <ItemGroup>

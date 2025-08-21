@@ -8,17 +8,14 @@
 }
 
 [data-bs-theme="dark"] {
-    /*    --bs-body-bg: #121212;
-    --bs-body-color: #ffffff;*/
-    --bs-body-bg: #b23438;
-    --bs-body-color: #b23438;
+    --bs-body-bg: #121212;
+    --bs-body-color: #ffffff;
+
 }
 
 [data-bs-theme="light"] {
-    /*    --bs-body-bg: #030303;
-    --bs-body-color: #212529;*/
-    --bs-body-bg: #b23438;
-    --bs-body-color: #b23438;
+    --bs-body-bg: #e8e8e8;
+    --bs-body-color: #212529;
 }
 
 body {

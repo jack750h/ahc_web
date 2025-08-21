@@ -44,16 +44,11 @@
     <Reference Include="System.Xml" />
   </ItemGroup>
   <ItemGroup>
-    <Compile Include="AttendanceRepo.cs" />
-    <Compile Include="CostingRepo.cs" />
-    <Compile Include="LabourRepo.cs" />
     <Compile Include="AccountRepo.cs" />
+    <Compile Include="ClientRepo.cs" />
     <Compile Include="LookupsRepo.cs" />
-    <Compile Include="PayrollRepo.cs" />
     <Compile Include="Properties\AssemblyInfo.cs" />
-    <Compile Include="ScanRepo.cs" />
     <Compile Include="SetupRepo.cs" />
-    <Compile Include="DashboardRepo.cs" />
   </ItemGroup>
   <ItemGroup>
     <ProjectReference Include="..\DAL\DAL.csproj">

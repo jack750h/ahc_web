@@ -102,7 +102,7 @@ namespace WebFrontEnd.Controllers
         [AdminAuthorize]
         public ActionResult AddAccount()
         {
-            ViewBag.Locations = lookups.GetLocations();
+            //ViewBag.Locations = lookups.GetLocations();
 
             ViewBag.Roles = Enum.GetValues(typeof(UserRole))
                 .Cast<UserRole>()
@@ -124,7 +124,7 @@ namespace WebFrontEnd.Controllers
                 ModelState.AddModelError("Password", "Passwords do not match.");
             }
 
-            ViewBag.Locations = lookups.GetLocations();
+            //ViewBag.Locations = lookups.GetLocations();
 
             ViewBag.Roles = Enum.GetValues(typeof(UserRole))
                 .Cast<UserRole>()
@@ -158,7 +158,7 @@ namespace WebFrontEnd.Controllers
             if (account == null)
                 return RedirectToAction("ViewAccounts");
 
-            ViewBag.Locations = lookups.GetLocations();
+            //ViewBag.Locations = lookups.GetLocations();
 
             ViewBag.Roles = Enum.GetValues(typeof(UserRole))
                 .Cast<UserRole>()
@@ -180,7 +180,7 @@ namespace WebFrontEnd.Controllers
                 ModelState.AddModelError("Password", "Passwords do not match.");
             }
 
-            ViewBag.Locations = lookups.GetLocations();
+            //ViewBag.Locations = lookups.GetLocations();
 
             ViewBag.Roles = Enum.GetValues(typeof(UserRole))
                 .Cast<UserRole>()
