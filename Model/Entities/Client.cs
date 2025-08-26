@@ -36,10 +36,10 @@ namespace Model
         [Display(Name = "Next Of Kin")]
         public string NextofKin { get; set; }
 
-        [Display(Name = "Tel. Next Of Kin")]
+        [Display(Name = "Phone")]
         public string TelNextOfKin { get; set; }
 
-        [Display(Name = "Tel. Next Of Kin 2")]
+        [Display(Name = "Alternate")]
         public string TelNextOfKin2 { get; set; }
 
         [Display(Name = "Date Of Birth")]
@@ -48,23 +48,20 @@ namespace Model
         [Display(Name = "Tel. Doctor")]
         public string TelDoctor { get; set; }
 
-        [Display(Name = "Tel. Doctor 2")]
+        [Display(Name = "Status")]
         public string TelDoctor2 { get; set; }
 
-        [Display(Name = "Social Worker Name")]
+        [Display(Name = "Name")]
         public string SocialWrkName { get; set; }
 
-        [Display(Name = "Tel. Social Worker")]
+        [Display(Name = "Phone")]
         public string TelSocialWrk { get; set; }
 
-        [Display(Name = "Tel. Social Worker 2")]
+        [Display(Name = "Alternate")]
         public string TelSocialWrk2 { get; set; }
 
         [Display(Name = "Comments")]
         public string Comments { get; set; }
 
-
-        [Display(Name = "Status")]
-        public string Status { get; set; }
     }
 }

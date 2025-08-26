@@ -49,6 +49,7 @@
     <Compile Include="LookupsRepo.cs" />
     <Compile Include="Properties\AssemblyInfo.cs" />
     <Compile Include="SetupRepo.cs" />
+    <Compile Include="StaffRepo.cs" />
   </ItemGroup>
   <ItemGroup>
     <ProjectReference Include="..\DAL\DAL.csproj">

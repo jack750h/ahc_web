@@ -24,11 +24,10 @@ namespace WebFrontEnd.Controllers
             "N"
         };
 
-        public List<string> genders = new List<string>
+        public List<string> status = new List<string>
         {
-            "Male",
-            "Female",
-            "Other"
+            "ACTIVE",
+            "HIDE"
         };
 
 
@@ -43,101 +42,58 @@ namespace WebFrontEnd.Controllers
             return View(service.GetClients());
         }
 
-        //public ActionResult EditEmployee(int? id)
-        //{
-        //    if (id == null)
-        //        return RedirectToAction("ViewEmployees");
+        public ActionResult EditClientProfile(string id)
+        {
+            if (id == null)
+                return RedirectToAction("ClientProfile");
 
-        //    var emp = service.GetEmployee(id.Value);
+            var client = service.GetClient(id);
 
-        //    if (emp == null)
-        //        return RedirectToAction("ViewEmployees");
+            if (client == null)
+                return RedirectToAction("ClientProfile");
 
-        //    ViewBag.Departments = service.GetDepartments();
-        //    ViewBag.Locations = lookups.GetLocations();
-        //    ViewBag.PayRates = service.GetPayRates();
-        //    ViewBag.Supervisors = lookups.GetSupervisors();
-        //    ViewBag.Categories = lookups.GetCategories();
-        //    ViewBag.Shifts = lookups.GetShifts();
-        //    ViewBag.Jobs = lookups.GetJobs();
-        //    ViewBag.Genders = genders;
 
-        //    return View(emp);
-        //}
+            ViewBag.IndID = id;
+            ViewBag.ClientsEntriesNotes = service.GetClientEntries(id, "SCHED");
+            ViewBag.ClientsEntriesEvent = service.GetClientEntries(id, "EVENT");
+            ViewBag.ClientStatus = status;
+            ViewBag.ServiceDetails = service.GetClientServiceDetails(id);
+            //ViewBag.Categories = lookups.GetCategories();
+            //ViewBag.Shifts = lookups.GetShifts();
+            //ViewBag.Jobs = lookups.GetJobs();
+            ViewBag.YesNo = yesNo;
 
-        //[HttpPost]
-        //public ActionResult EditEmployee(Employee info)
-        //{
-        //    var allowedExtensions = new[] { ".jpg", ".jpeg", ".png", ".gif", ".webp" };
-        //    string extension = null;
+            return View(client);
+        }
 
-        //    ViewBag.Departments = service.GetDepartments();
-        //    ViewBag.Locations = lookups.GetLocations();
-        //    ViewBag.PayRates = service.GetPayRates();
-        //    ViewBag.Supervisors = lookups.GetSupervisors();
-        //    ViewBag.Categories = lookups.GetCategories();
-        //    ViewBag.Shifts = lookups.GetShifts();
-        //    ViewBag.Jobs = lookups.GetJobs();
+        [HttpPost]
+        public ActionResult EditClientProfile(Client info)
+        {
 
-        //    ViewBag.Genders = genders;
 
-        //    if (info.LogoUpload != null && info.LogoUpload.ContentLength > 0)
-        //    {
-        //        extension = Path.GetExtension(info.LogoUpload.FileName);
+            //ViewBag.IndID = info.IndividualId;
+            //ViewBag.ClientsEntriesNotes = service.GetClientEntries(id, "SCHED");
+            //ViewBag.ClientsEntriesEvent = service.GetClientEntries(id, "EVENT");
+            //ViewBag.ClientStatus = status;
+            //ViewBag.ServiceDetails = service.GetClientServiceDetails(id);
+            //ViewBag.YesNo = yesNo;
 
-        //        if (!allowedExtensions.Contains(extension.ToLower()))
-        //        {
-        //            ModelState.AddModelError("LogoUpload", "Only image files (.jpg, .jpeg, .png, .gif, .webp) are allowed.");
-        //            return View(info);
-        //        }
-        //    }
+            if (ModelState.IsValid)
+            {
 
-        //    if (ModelState.IsValid)
-        //    {
-        //        string path = null;
 
-        //        if (info.LogoUpload != null && info.LogoUpload.ContentLength > 0)
-        //        {
-        //            var uploadDir = Server.MapPath("~/Content/Uploads");
+                if (!service.EditClientProfile(info))
+                {
 
-        //            if (!Directory.Exists(uploadDir))
-        //            {
-        //                Directory.CreateDirectory(uploadDir);
-        //            }
+                    ViewBag.Msg = "There was a problem editing that Client, please check your connection and try again or contact your systems administrator.";
+                    return View(info);
+                }
 
-        //            if (info.LogoURL != null) // existing image ?? i think ??
-        //            {
-        //                var oldPath = Path.Combine(uploadDir, info.LogoURL);
+                return RedirectToAction("ClientProfile");
+            }
 
-        //                if (System.IO.File.Exists(oldPath))
-        //                {
-        //                    System.IO.File.Delete(oldPath);
-        //                }
-        //            }
-
-        //            var fileName = Path.GetFileName($"{info.LastName}{info.FirstName}_{Guid.NewGuid()}{extension}");
-        //            path = Path.Combine(uploadDir, fileName);
-        //            info.LogoUpload.SaveAs(path);
-
-        //            info.LogoURL = fileName;
-        //        }
-
-        //        if (!service.EditEmployee(info))
-        //        {
-        //            if (path != null && System.IO.File.Exists(path))
-        //            {
-        //                System.IO.File.Delete(path);
-        //            }
-
-        //            ViewBag.Msg = "There was a problem editing that employee, please check your connection and try again or contact your systems administrator.";
-        //            return View(info);
-        //        }
-
-        //        return RedirectToAction("ViewEmployees");
-        //    }
-
-        //    return View(info);
-        //}
+            return View(info);
+        }
 
         //public ActionResult AddEmployee()
         //{
@@ -282,251 +238,251 @@ namespace WebFrontEnd.Controllers
 
         #endregion
 
-    //    #region Cards
-    //    public ActionResult ViewCards()
-    //    {
-    //        return View(service.GetCards());
-    //    }
+        //    #region Cards
+        //    public ActionResult ViewCards()
+        //    {
+        //        return View(service.GetCards());
+        //    }
 
-    //    public ActionResult AddCard()
-    //    {
-    //        ViewBag.Employees = service.GetEmployees().Where(e => e.Enabled && e.CardNumber == null);
+        //    public ActionResult AddCard()
+        //    {
+        //        ViewBag.Employees = service.GetEmployees().Where(e => e.Enabled && e.CardNumber == null);
 
-    //        return View(new Card());
-    //    }
+        //        return View(new Card());
+        //    }
 
-    //    [HttpPost]
-    //    public ActionResult AddCard(Card info)
-    //    {
-    //        ViewBag.Employees = service.GetEmployees().Where(e => e.Enabled && e.CardNumber == null);
+        //    [HttpPost]
+        //    public ActionResult AddCard(Card info)
+        //    {
+        //        ViewBag.Employees = service.GetEmployees().Where(e => e.Enabled && e.CardNumber == null);
 
-    //        if (ModelState.IsValid)
-    //        {
-    //            CommandStatus status = service.AddCard(info);
+        //        if (ModelState.IsValid)
+        //        {
+        //            CommandStatus status = service.AddCard(info);
 
-    //            if (status != CommandStatus.Success)
-    //            {
-    //                ViewBag.Msg = $"{status.GetMessage("Card")}";
-    //                return View(info);
-    //            }
+        //            if (status != CommandStatus.Success)
+        //            {
+        //                ViewBag.Msg = $"{status.GetMessage("Card")}";
+        //                return View(info);
+        //            }
 
-    //            return RedirectToAction("ViewCards");
-    //        }
+        //            return RedirectToAction("ViewCards");
+        //        }
 
-    //        return View(info);
-    //    }
+        //        return View(info);
+        //    }
 
-    //    [HttpPost]
-    //    public JsonResult SaveCard(Card card)
-    //    {
-    //        CommandStatus status = service.EditCard(card);
+        //    [HttpPost]
+        //    public JsonResult SaveCard(Card card)
+        //    {
+        //        CommandStatus status = service.EditCard(card);
 
-    //        if (status == CommandStatus.Success)
-    //        {
-    //            return Json(new { success = true, message = "Card saved successfully." });
-    //        }
+        //        if (status == CommandStatus.Success)
+        //        {
+        //            return Json(new { success = true, message = "Card saved successfully." });
+        //        }
 
-    //        return Json(new { success = false, message = status.GetMessage("Card") });
-    //    }
+        //        return Json(new { success = false, message = status.GetMessage("Card") });
+        //    }
 
-    //    public ActionResult DeleteCard(int? cardNo, int? emplNo)
-    //    {
-    //        if (cardNo == null || emplNo == null)
-    //            return RedirectToAction("ViewCards");
+        //    public ActionResult DeleteCard(int? cardNo, int? emplNo)
+        //    {
+        //        if (cardNo == null || emplNo == null)
+        //            return RedirectToAction("ViewCards");
 
-    //        service.DeleteCard(cardNo.Value, emplNo.Value);
+        //        service.DeleteCard(cardNo.Value, emplNo.Value);
 
-    //        return RedirectToAction("ViewCards");
-    //    }
+        //        return RedirectToAction("ViewCards");
+        //    }
 
-    //    #endregion
+        //    #endregion
 
-    //    #region Locations
-    //    public ActionResult ViewLocations()
-    //    {
-    //        return View(service.GetLocations());
-    //    }
+        //    #region Locations
+        //    public ActionResult ViewLocations()
+        //    {
+        //        return View(service.GetLocations());
+        //    }
 
-    //    public ActionResult AddLocation()
-    //    {
-    //        return View(new Location());
-    //    }
+        //    public ActionResult AddLocation()
+        //    {
+        //        return View(new Location());
+        //    }
 
-    //    [HttpPost]
-    //    public ActionResult AddLocation(Location info)
-    //    {
-    //        if (ModelState.IsValid)
-    //        {
-    //            if (!service.AddLocation(info))
-    //            {
-    //                ViewBag.Msg = "There was a problem saving that location, please check your connection and try again or contact your systems administrator.";
-    //                return View(info);
-    //            }
+        //    [HttpPost]
+        //    public ActionResult AddLocation(Location info)
+        //    {
+        //        if (ModelState.IsValid)
+        //        {
+        //            if (!service.AddLocation(info))
+        //            {
+        //                ViewBag.Msg = "There was a problem saving that location, please check your connection and try again or contact your systems administrator.";
+        //                return View(info);
+        //            }
 
-    //            return RedirectToAction("ViewLocations");
-    //        }
+        //            return RedirectToAction("ViewLocations");
+        //        }
 
-    //        return View(info);
-    //    }
+        //        return View(info);
+        //    }
 
-    //    public ActionResult EditLocation(int? id)
-    //    {
-    //        if (id == null)
-    //            return RedirectToAction("ViewLocations");
+        //    public ActionResult EditLocation(int? id)
+        //    {
+        //        if (id == null)
+        //            return RedirectToAction("ViewLocations");
 
-    //        var location = service.GetLocation(id.Value);
+        //        var location = service.GetLocation(id.Value);
 
-    //        if (location == null)
-    //            return RedirectToAction("ViewLocations");
+        //        if (location == null)
+        //            return RedirectToAction("ViewLocations");
 
-    //        return View(location);
-    //    }
+        //        return View(location);
+        //    }
 
-    //    [HttpPost]
-    //    public ActionResult EditLocation(Location info)
-    //    {
-    //        if (ModelState.IsValid)
-    //        {
-    //            if (!service.EditLocation(info))
-    //            {
-    //                ViewBag.Msg = "There was a problem editing that location, please check your connection and try again or contact your systems administrator.";
-    //                return View(info);
-    //            }
+        //    [HttpPost]
+        //    public ActionResult EditLocation(Location info)
+        //    {
+        //        if (ModelState.IsValid)
+        //        {
+        //            if (!service.EditLocation(info))
+        //            {
+        //                ViewBag.Msg = "There was a problem editing that location, please check your connection and try again or contact your systems administrator.";
+        //                return View(info);
+        //            }
 
-    //            return RedirectToAction("ViewLocations");
-    //        }
+        //            return RedirectToAction("ViewLocations");
+        //        }
 
-    //        return View(info);
-    //    }
+        //        return View(info);
+        //    }
 
-    //    [HttpPost]
-    //    public JsonResult SaveLocation(Location model)
-    //    {
-    //        if (service.EditLocation(model))
-    //        {
-    //            return Json(new { success = true, message = "Location saved successfully." });
-    //        }
+        //    [HttpPost]
+        //    public JsonResult SaveLocation(Location model)
+        //    {
+        //        if (service.EditLocation(model))
+        //        {
+        //            return Json(new { success = true, message = "Location saved successfully." });
+        //        }
 
-    //        return Json(new { success = false, message = "Failed to save location." });
-    //    }
+        //        return Json(new { success = false, message = "Failed to save location." });
+        //    }
 
-    //    #endregion
+        //    #endregion
 
-    //    #region Shifts
-    //    public ActionResult ViewShifts()
-    //    {
-    //        return View(service.GetShifts());
-    //    }
+        //    #region Shifts
+        //    public ActionResult ViewShifts()
+        //    {
+        //        return View(service.GetShifts());
+        //    }
 
-    //    public ActionResult AddShift()
-    //    {
-    //        ViewBag.RoundRules = roundRules;
-    //        ViewBag.YesNo = yesNo;
-    //        Shift info = new Shift();
+        //    public ActionResult AddShift()
+        //    {
+        //        ViewBag.RoundRules = roundRules;
+        //        ViewBag.YesNo = yesNo;
+        //        Shift info = new Shift();
 
-    //        return View(info);
-    //    }
+        //        return View(info);
+        //    }
 
-    //    [HttpPost]
-    //    public ActionResult AddShift(Shift info)
-    //    {
-    //        ViewBag.RoundRules = roundRules;
-    //        ViewBag.YesNo = yesNo;
+        //    [HttpPost]
+        //    public ActionResult AddShift(Shift info)
+        //    {
+        //        ViewBag.RoundRules = roundRules;
+        //        ViewBag.YesNo = yesNo;
 
-    //        if (!service.AddShift(info))
-    //        {
-    //            ViewBag.Msg = "There was a problem saving that shift, please check your conneciton and try again or contact your system administrator.";
-    //            return View(info);
-    //        }
+        //        if (!service.AddShift(info))
+        //        {
+        //            ViewBag.Msg = "There was a problem saving that shift, please check your conneciton and try again or contact your system administrator.";
+        //            return View(info);
+        //        }
 
-    //        return RedirectToAction("ViewShifts");
-    //    }
+        //        return RedirectToAction("ViewShifts");
+        //    }
 
-    //    public ActionResult EditShift(int? shiftNo)
-    //    {
-    //        ViewBag.RoundRules = roundRules;
-    //        ViewBag.YesNo = yesNo;
+        //    public ActionResult EditShift(int? shiftNo)
+        //    {
+        //        ViewBag.RoundRules = roundRules;
+        //        ViewBag.YesNo = yesNo;
 
-    //        if (shiftNo == null)
-    //            return RedirectToAction("ViewShifts");
+        //        if (shiftNo == null)
+        //            return RedirectToAction("ViewShifts");
 
-    //        var shift = service.GetShift(shiftNo.Value);
+        //        var shift = service.GetShift(shiftNo.Value);
 
-    //        if (shift == null)
-    //            return RedirectToAction("ViewShifts");
+        //        if (shift == null)
+        //            return RedirectToAction("ViewShifts");
 
-    //        return View(shift);
-    //    }
+        //        return View(shift);
+        //    }
 
-    //    [HttpPost]
-    //    public ActionResult EditShift(Shift info)
-    //    {
-    //        ViewBag.RoundRules = roundRules;
-    //        ViewBag.YesNo = yesNo;
+        //    [HttpPost]
+        //    public ActionResult EditShift(Shift info)
+        //    {
+        //        ViewBag.RoundRules = roundRules;
+        //        ViewBag.YesNo = yesNo;
 
-    //        if (!service.EditShift(info))
-    //        {
-    //            ViewBag.Msg = "There was a problem saving that shift, please check your conneciton and try again or contact your system administrator.";
-    //            return View(info);
-    //        }
+        //        if (!service.EditShift(info))
+        //        {
+        //            ViewBag.Msg = "There was a problem saving that shift, please check your conneciton and try again or contact your system administrator.";
+        //            return View(info);
+        //        }
 
-    //        return RedirectToAction("ViewShifts");
-    //    }
+        //        return RedirectToAction("ViewShifts");
+        //    }
 
-    //    [HttpPost]
-    //    public JsonResult SaveShift(Shift model)
-    //    {
-    //        Shift shift = service.GetShift(model.ShiftNo);
-    //        shift.Name = model.Name;
+        //    [HttpPost]
+        //    public JsonResult SaveShift(Shift model)
+        //    {
+        //        Shift shift = service.GetShift(model.ShiftNo);
+        //        shift.Name = model.Name;
 
-    //        if (service.EditShift(shift))
-    //        {
-    //            return Json(new { success = true, message = "Shift saved successfully." });
-    //        }
+        //        if (service.EditShift(shift))
+        //        {
+        //            return Json(new { success = true, message = "Shift saved successfully." });
+        //        }
 
-    //        return Json(new { success = false, message = "Failed to save shift." });
-    //    }
+        //        return Json(new { success = false, message = "Failed to save shift." });
+        //    }
 
-    //    #endregion
+        //    #endregion
 
-    //    #region Supervisors
-    //    public ActionResult ViewSupervisors()
-    //    {
-    //        return View(service.GetSupervisors());
-    //    }
+        //    #region Supervisors
+        //    public ActionResult ViewSupervisors()
+        //    {
+        //        return View(service.GetSupervisors());
+        //    }
 
-    //    public ActionResult DemoteSupervisor(int id)
-    //    {
-    //        service.DemoteSupervisor(id);
+        //    public ActionResult DemoteSupervisor(int id)
+        //    {
+        //        service.DemoteSupervisor(id);
 
-    //        return RedirectToAction("ViewSupervisors");
-    //    }
+        //        return RedirectToAction("ViewSupervisors");
+        //    }
 
-    //    public ActionResult AddSupervisor()
-    //    {
-    //        ViewBag.Emps = service.GetEmployees().Where(e => (e.Category != null && e.Category.Trim().ToUpper() != "SUPER")).OrderBy(e => e.FullName).ToList();
+        //    public ActionResult AddSupervisor()
+        //    {
+        //        ViewBag.Emps = service.GetEmployees().Where(e => (e.Category != null && e.Category.Trim().ToUpper() != "SUPER")).OrderBy(e => e.FullName).ToList();
 
-    //        return View(new Supervisor());
-    //    }
+        //        return View(new Supervisor());
+        //    }
 
-    //    [HttpPost]
-    //    public ActionResult AddSupervisor(Supervisor sup)
-    //    {
-    //        ViewBag.Emps = service.GetEmployees().Where(e => (e.Category != null && e.Category.Trim().ToUpper() != "SUPER")).OrderBy(e => e.FullName).ToList();
+        //    [HttpPost]
+        //    public ActionResult AddSupervisor(Supervisor sup)
+        //    {
+        //        ViewBag.Emps = service.GetEmployees().Where(e => (e.Category != null && e.Category.Trim().ToUpper() != "SUPER")).OrderBy(e => e.FullName).ToList();
 
-    //        if (ModelState.IsValid)
-    //        {
-    //            if (!service.CreateSupervisor(sup.EmplNo))
-    //            {
-    //                ViewBag.Msg = "There was a problem adding that supervisor, please check your connection and try again or contact your systems administrator.";
-    //                return View(sup);
-    //            }
+        //        if (ModelState.IsValid)
+        //        {
+        //            if (!service.CreateSupervisor(sup.EmplNo))
+        //            {
+        //                ViewBag.Msg = "There was a problem adding that supervisor, please check your connection and try again or contact your systems administrator.";
+        //                return View(sup);
+        //            }
 
-    //            return RedirectToAction("ViewSupervisors");
-    //        }
+        //            return RedirectToAction("ViewSupervisors");
+        //        }
 
-    //        return View(sup);
-    //    }
-    //    #endregion
+        //        return View(sup);
+        //    }
+        //    #endregion
     }
 }

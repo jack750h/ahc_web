@@ -22,5 +22,25 @@ namespace Service
         {
             return repo.GetClients();
         }
+
+        public Client GetClient(string id)
+        {
+            return repo.GetClient(id);
+        }
+
+        public List<ClientEntries> GetClientEntries(string id, string type)
+        {
+            return repo.GetClientEntries(id, type);
+        }
+        
+        public List<ServiceDetails> GetClientServiceDetails(string id)
+        {
+            return repo.GetClientServiceDetails(id);
+        }
+
+        public bool EditClientProfile(Client info)
+        {
+            return repo.EditClientProfile(info);
+        }
     }
 }

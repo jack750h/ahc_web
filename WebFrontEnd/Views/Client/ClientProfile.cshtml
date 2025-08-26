@@ -4,7 +4,7 @@
 @model IEnumerable<Model.Client>
 
 @{
-    ViewBag.Title = "View Clients";
+    ViewBag.Title = "Clients' Profile";
 }
 <div class="card">
     <div class="card-body">
@@ -105,8 +105,8 @@
                             <th>
                                 @Html.DisplayNameFor(model => model.TelCell)
                             </th>
-                            <th class="editable-label">
-                                @Html.DisplayNameFor(model => model.Status)
+                            <th>
+                                @Html.DisplayNameFor(model => model.TelDoctor2)
                             </th>
                             @if ((User as ClaimsPrincipal).IsReadWrite())
                             {
@@ -122,28 +122,29 @@
                                     <span name="EmployeeID">@Html.DisplayFor(modelItem => item.IndividualId)</span>
                                 </td>
                                 <td>
-                                    <span name="FullName">@Html.DisplayFor(modelItem => item.LastName)</span>
+                                    <span name="LastName">@Html.DisplayFor(modelItem => item.LastName)</span>
                                 </td>
                                 <td>
-                                    <span name="Category">@Html.DisplayFor(modelItem => item.FirstName)</span>
+                                    <span name="FirstName">@Html.DisplayFor(modelItem => item.FirstName)</span>
                                 </td>
                                 <td>
-                                    <span name='EmailAddress'>@(item.Address != null ? Html.Raw($"<a href='mailto:{item.Address}' class='sitecolor fw-bold'>{item.Address}</a>") : Html.Raw("N/A"))</span>
+                                    <span name="Address">@Html.DisplayFor(modelItem => item.Address)</span>
+                                    @*<span name='EmailAddress'>@(item.Address != null ? Html.Raw($"<a href='mailto:{item.Address}' class='sitecolor fw-bold'>{item.Address}</a>") : Html.Raw("N/A"))</span>*@
                                 </td>
                                 <td>
-                                    <span name="PhoneNumber">@Html.DisplayFor(modelItem => item.TelHome)</span>
+                                    <span name="TelHome">@Html.DisplayFor(modelItem => item.TelHome)</span>
                                 </td>
                                 <td>
-                                    <span name="CardNumber">@Html.DisplayFor(modelItem => item.TelCell)</span>
+                                    <span name="TelCell">@Html.DisplayFor(modelItem => item.TelCell)</span>
                                 </td>
                                 <td>
-                                    <span name="CardNumber">@Html.DisplayFor(modelItem => item.Status)</span>
+                                    <span name="TelDoctor2">@Html.DisplayFor(modelItem => item.TelDoctor2)</span>
                                 </td>
                                 @if ((User as ClaimsPrincipal).IsReadWrite())
                                 {
                                     <td style="position: sticky; right: 0;">
-                                        <a class="btn btn-warning" href="@Url.Action("EditClient", new { id = item.IndividualId })">
-                                            <i class="fa-solid fa-pen-to-square"></i> <span class="d-none d-md-inline-block ms-1">Edit</span>
+                                        <a class="btn btn-warning" href="@Url.Action("EditClientProfile", new { id = item.IndividualId })">
+                                            <i class="fa-solid fa-pen-to-square"></i> <span class="d-none d-md-inline-block ms-1">View/Edit</span>
                                         </a>
                                     </td>
                                 }

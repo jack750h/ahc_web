@@ -7,44 +7,48 @@
       "RelativeMoniker": "D:0:0:{11651D81-77DC-47FA-8B5D-96D0367F947A}|WebFrontEnd\\WebFrontEnd.csproj|solutionrelative:webfrontend\\controllers\\clientcontroller.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
     },
     {
-      "AbsoluteMoniker": "D:0:0:{8BE7291F-F96C-4770-967F-32027DF13C05}|Repository\\Repository.csproj|c:\\advatek\\advprojects\\accesshomecare\\projects\\ahc_web\\repository\\clientrepo.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "AbsoluteMoniker": "D:0:0:{8BE7291F-F96C-4770-967F-32027DF13C05}|Repository\\Repository.csproj|C:\\Advatek\\advProjects\\AccessHomeCare\\Projects\\AHC_Web\\repository\\clientrepo.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
       "RelativeMoniker": "D:0:0:{8BE7291F-F96C-4770-967F-32027DF13C05}|Repository\\Repository.csproj|solutionrelative:repository\\clientrepo.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
     },
     {
-      "AbsoluteMoniker": "D:0:0:{051DDDC3-4FAE-4025-83CD-D2E3303DBB2B}|Service\\Service.csproj|c:\\advatek\\advprojects\\accesshomecare\\projects\\ahc_web\\service\\clientservice.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "AbsoluteMoniker": "D:0:0:{051DDDC3-4FAE-4025-83CD-D2E3303DBB2B}|Service\\Service.csproj|C:\\Advatek\\advProjects\\AccessHomeCare\\Projects\\AHC_Web\\service\\clientservice.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
       "RelativeMoniker": "D:0:0:{051DDDC3-4FAE-4025-83CD-D2E3303DBB2B}|Service\\Service.csproj|solutionrelative:service\\clientservice.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
     },
     {
-      "AbsoluteMoniker": "D:0:0:{11651D81-77DC-47FA-8B5D-96D0367F947A}|WebFrontEnd\\WebFrontEnd.csproj|c:\\advatek\\advprojects\\accesshomecare\\projects\\ahc_web\\webfrontend\\views\\client\\clientprofile.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}",
-      "RelativeMoniker": "D:0:0:{11651D81-77DC-47FA-8B5D-96D0367F947A}|WebFrontEnd\\WebFrontEnd.csproj|solutionrelative:webfrontend\\views\\client\\clientprofile.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}"
+      "AbsoluteMoniker": "D:0:0:{11651D81-77DC-47FA-8B5D-96D0367F947A}|WebFrontEnd\\WebFrontEnd.csproj|c:\\advatek\\advprojects\\accesshomecare\\projects\\ahc_web\\webfrontend\\views\\client\\editclientprofile.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}",
+      "RelativeMoniker": "D:0:0:{11651D81-77DC-47FA-8B5D-96D0367F947A}|WebFrontEnd\\WebFrontEnd.csproj|solutionrelative:webfrontend\\views\\client\\editclientprofile.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}"
     },
     {
       "AbsoluteMoniker": "D:0:0:{37310FB6-6C32-435A-9960-38F60C3529C4}|Model\\Model.csproj|c:\\advatek\\advprojects\\accesshomecare\\projects\\ahc_web\\model\\entities\\client.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
       "RelativeMoniker": "D:0:0:{37310FB6-6C32-435A-9960-38F60C3529C4}|Model\\Model.csproj|solutionrelative:model\\entities\\client.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
     },
     {
-      "AbsoluteMoniker": "D:0:0:{8BE7291F-F96C-4770-967F-32027DF13C05}|Repository\\Repository.csproj|c:\\advatek\\advprojects\\accesshomecare\\projects\\ahc_web\\repository\\setuprepo.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
-      "RelativeMoniker": "D:0:0:{8BE7291F-F96C-4770-967F-32027DF13C05}|Repository\\Repository.csproj|solutionrelative:repository\\setuprepo.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+      "AbsoluteMoniker": "D:0:0:{37310FB6-6C32-435A-9960-38F60C3529C4}|Model\\Model.csproj|c:\\advatek\\advprojects\\accesshomecare\\projects\\ahc_web\\model\\entities\\servicedetails.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{37310FB6-6C32-435A-9960-38F60C3529C4}|Model\\Model.csproj|solutionrelative:model\\entities\\servicedetails.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
     },
     {
-      "AbsoluteMoniker": "D:0:0:{11651D81-77DC-47FA-8B5D-96D0367F947A}|WebFrontEnd\\WebFrontEnd.csproj|C:\\Advatek\\advProjects\\AccessHomeCare\\Projects\\AHC_Web\\webfrontend\\controllers\\accountcontroller.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
-      "RelativeMoniker": "D:0:0:{11651D81-77DC-47FA-8B5D-96D0367F947A}|WebFrontEnd\\WebFrontEnd.csproj|solutionrelative:webfrontend\\controllers\\accountcontroller.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+      "AbsoluteMoniker": "D:0:0:{11651D81-77DC-47FA-8B5D-96D0367F947A}|WebFrontEnd\\WebFrontEnd.csproj|C:\\Advatek\\advProjects\\AccessHomeCare\\Projects\\AHC_Web\\webfrontend\\views\\client\\clientprofile.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}",
+      "RelativeMoniker": "D:0:0:{11651D81-77DC-47FA-8B5D-96D0367F947A}|WebFrontEnd\\WebFrontEnd.csproj|solutionrelative:webfrontend\\views\\client\\clientprofile.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}"
     },
     {
-      "AbsoluteMoniker": "D:0:0:{11651D81-77DC-47FA-8B5D-96D0367F947A}|WebFrontEnd\\WebFrontEnd.csproj|C:\\Advatek\\advProjects\\AccessHomeCare\\Projects\\AHC_Web\\webfrontend\\controllers\\homecontroller.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
-      "RelativeMoniker": "D:0:0:{11651D81-77DC-47FA-8B5D-96D0367F947A}|WebFrontEnd\\WebFrontEnd.csproj|solutionrelative:webfrontend\\controllers\\homecontroller.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+      "AbsoluteMoniker": "D:0:0:{37310FB6-6C32-435A-9960-38F60C3529C4}|Model\\Model.csproj|c:\\advatek\\advprojects\\accesshomecare\\projects\\ahc_web\\model\\entities\\cliententries.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{37310FB6-6C32-435A-9960-38F60C3529C4}|Model\\Model.csproj|solutionrelative:model\\entities\\cliententries.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
     },
     {
-      "AbsoluteMoniker": "D:0:0:{11651D81-77DC-47FA-8B5D-96D0367F947A}|WebFrontEnd\\WebFrontEnd.csproj|c:\\advatek\\advprojects\\accesshomecare\\projects\\ahc_web\\webfrontend\\views\\setup\\index.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}",
-      "RelativeMoniker": "D:0:0:{11651D81-77DC-47FA-8B5D-96D0367F947A}|WebFrontEnd\\WebFrontEnd.csproj|solutionrelative:webfrontend\\views\\setup\\index.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}"
+      "AbsoluteMoniker": "D:0:0:{11651D81-77DC-47FA-8B5D-96D0367F947A}|WebFrontEnd\\WebFrontEnd.csproj|c:\\advatek\\advprojects\\accesshomecare\\projects\\ahc_web\\webfrontend\\controllers\\staffcontroller.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{11651D81-77DC-47FA-8B5D-96D0367F947A}|WebFrontEnd\\WebFrontEnd.csproj|solutionrelative:webfrontend\\controllers\\staffcontroller.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{11651D81-77DC-47FA-8B5D-96D0367F947A}|WebFrontEnd\\WebFrontEnd.csproj|c:\\advatek\\advprojects\\accesshomecare\\projects\\ahc_web\\webfrontend\\views\\staff\\staffinfo.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}",
+      "RelativeMoniker": "D:0:0:{11651D81-77DC-47FA-8B5D-96D0367F947A}|WebFrontEnd\\WebFrontEnd.csproj|solutionrelative:webfrontend\\views\\staff\\staffinfo.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}"
     },
     {
       "AbsoluteMoniker": "D:0:0:{11651D81-77DC-47FA-8B5D-96D0367F947A}|WebFrontEnd\\WebFrontEnd.csproj|C:\\Advatek\\advProjects\\AccessHomeCare\\Projects\\AHC_Web\\webfrontend\\views\\home\\index.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}",
       "RelativeMoniker": "D:0:0:{11651D81-77DC-47FA-8B5D-96D0367F947A}|WebFrontEnd\\WebFrontEnd.csproj|solutionrelative:webfrontend\\views\\home\\index.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}"
     },
     {
-      "AbsoluteMoniker": "D:0:0:{11651D81-77DC-47FA-8B5D-96D0367F947A}|WebFrontEnd\\WebFrontEnd.csproj|c:\\advatek\\advprojects\\accesshomecare\\projects\\ahc_web\\webfrontend\\content\\site.css||{A5401142-F49D-43DB-90B1-F57BA349E55C}",
-      "RelativeMoniker": "D:0:0:{11651D81-77DC-47FA-8B5D-96D0367F947A}|WebFrontEnd\\WebFrontEnd.csproj|solutionrelative:webfrontend\\content\\site.css||{A5401142-F49D-43DB-90B1-F57BA349E55C}"
+      "AbsoluteMoniker": "D:0:0:{11651D81-77DC-47FA-8B5D-96D0367F947A}|WebFrontEnd\\WebFrontEnd.csproj|c:\\advatek\\advprojects\\accesshomecare\\projects\\ahc_web\\webfrontend\\web.config||{FA3CD31E-987B-443A-9B81-186104E8DAC1}",
+      "RelativeMoniker": "D:0:0:{11651D81-77DC-47FA-8B5D-96D0367F947A}|WebFrontEnd\\WebFrontEnd.csproj|solutionrelative:webfrontend\\web.config||{FA3CD31E-987B-443A-9B81-186104E8DAC1}"
     }
   ],
   "DocumentGroupContainers": [
@@ -54,24 +58,11 @@
       "DocumentGroups": [
         {
           "DockedWidth": 200,
-          "SelectedChildIndex": 6,
+          "SelectedChildIndex": 10,
           "Children": [
             {
               "$type": "Bookmark",
               "Name": "ST:0:0:{aa2115a1-9712-457b-9047-dbb71ca2cdd2}"
-            },
-            {
-              "$type": "Document",
-              "DocumentIndex": 3,
-              "Title": "ClientProfile.cshtml",
-              "DocumentMoniker": "C:\\Advatek\\advProjects\\AccessHomeCare\\Projects\\AHC_Web\\WebFrontEnd\\Views\\Client\\ClientProfile.cshtml",
-              "RelativeDocumentMoniker": "WebFrontEnd\\Views\\Client\\ClientProfile.cshtml",
-              "ToolTip": "C:\\Advatek\\advProjects\\AccessHomeCare\\Projects\\AHC_Web\\WebFrontEnd\\Views\\Client\\ClientProfile.cshtml",
-              "RelativeToolTip": "WebFrontEnd\\Views\\Client\\ClientProfile.cshtml",
-              "ViewState": "AgIAAK0AAAAAAAAAAIAwwJAAAABgAAAAAAAAAA==",
-              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000759|",
-              "WhenOpened": "2025-08-20T12:31:42.959Z",
-              "EditorCaption": ""
             },
             {
               "$type": "Document",
@@ -81,22 +72,87 @@
               "RelativeDocumentMoniker": "Model\\Entities\\Client.cs",
               "ToolTip": "C:\\Advatek\\advProjects\\AccessHomeCare\\Projects\\AHC_Web\\Model\\Entities\\Client.cs",
               "RelativeToolTip": "Model\\Entities\\Client.cs",
-              "ViewState": "AgIAAC0AAAAAAAAAAAAAAEAAAAAAAAAAAAAAAA==",
+              "ViewState": "AgIAAAYAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA==",
               "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
-              "WhenOpened": "2025-08-19T19:20:17.204Z",
+              "WhenOpened": "2025-08-25T19:21:32.463Z",
               "EditorCaption": ""
             },
             {
               "$type": "Document",
               "DocumentIndex": 5,
-              "Title": "SetupRepo.cs",
-              "DocumentMoniker": "C:\\Advatek\\advProjects\\AccessHomeCare\\Projects\\AHC_Web\\Repository\\SetupRepo.cs",
-              "RelativeDocumentMoniker": "Repository\\SetupRepo.cs",
-              "ToolTip": "C:\\Advatek\\advProjects\\AccessHomeCare\\Projects\\AHC_Web\\Repository\\SetupRepo.cs",
-              "RelativeToolTip": "Repository\\SetupRepo.cs",
-              "ViewState": "AgIAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA==",
+              "Title": "ServiceDetails.cs",
+              "DocumentMoniker": "C:\\Advatek\\advProjects\\AccessHomeCare\\Projects\\AHC_Web\\Model\\Entities\\ServiceDetails.cs",
+              "RelativeDocumentMoniker": "Model\\Entities\\ServiceDetails.cs",
+              "ToolTip": "C:\\Advatek\\advProjects\\AccessHomeCare\\Projects\\AHC_Web\\Model\\Entities\\ServiceDetails.cs",
+              "RelativeToolTip": "Model\\Entities\\ServiceDetails.cs",
+              "ViewState": "AgIAAAwAAAAAAAAAAAAAAFgAAAAmAAAAAAAAAA==",
               "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
-              "WhenOpened": "2025-08-20T12:20:20.555Z",
+              "WhenOpened": "2025-08-25T16:04:47.025Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 9,
+              "Title": "StaffInfo.cshtml",
+              "DocumentMoniker": "C:\\Advatek\\advProjects\\AccessHomeCare\\Projects\\AHC_Web\\WebFrontEnd\\Views\\Staff\\StaffInfo.cshtml",
+              "RelativeDocumentMoniker": "WebFrontEnd\\Views\\Staff\\StaffInfo.cshtml",
+              "ToolTip": "C:\\Advatek\\advProjects\\AccessHomeCare\\Projects\\AHC_Web\\WebFrontEnd\\Views\\Staff\\StaffInfo.cshtml",
+              "RelativeToolTip": "WebFrontEnd\\Views\\Staff\\StaffInfo.cshtml",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAAAYAAAAgAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000759|",
+              "WhenOpened": "2025-08-25T11:50:05.355Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 8,
+              "Title": "StaffController.cs",
+              "DocumentMoniker": "C:\\Advatek\\advProjects\\AccessHomeCare\\Projects\\AHC_Web\\WebFrontEnd\\Controllers\\StaffController.cs",
+              "RelativeDocumentMoniker": "WebFrontEnd\\Controllers\\StaffController.cs",
+              "ToolTip": "C:\\Advatek\\advProjects\\AccessHomeCare\\Projects\\AHC_Web\\WebFrontEnd\\Controllers\\StaffController.cs",
+              "RelativeToolTip": "WebFrontEnd\\Controllers\\StaffController.cs",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAACoAAAAMAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2025-08-21T14:52:58.491Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 7,
+              "Title": "ClientEntries.cs",
+              "DocumentMoniker": "C:\\Advatek\\advProjects\\AccessHomeCare\\Projects\\AHC_Web\\Model\\Entities\\ClientEntries.cs",
+              "RelativeDocumentMoniker": "Model\\Entities\\ClientEntries.cs",
+              "ToolTip": "C:\\Advatek\\advProjects\\AccessHomeCare\\Projects\\AHC_Web\\Model\\Entities\\ClientEntries.cs",
+              "RelativeToolTip": "Model\\Entities\\ClientEntries.cs",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAABcAAAASAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2025-08-22T14:44:20.752Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 11,
+              "Title": "Web.config",
+              "DocumentMoniker": "C:\\Advatek\\advProjects\\AccessHomeCare\\Projects\\AHC_Web\\WebFrontEnd\\Web.config",
+              "RelativeDocumentMoniker": "WebFrontEnd\\Web.config",
+              "ToolTip": "C:\\Advatek\\advProjects\\AccessHomeCare\\Projects\\AHC_Web\\WebFrontEnd\\Web.config",
+              "RelativeToolTip": "WebFrontEnd\\Web.config",
+              "ViewState": "AgIAAAwAAAAAAAAAAAAAABgAAAATAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000601|",
+              "WhenOpened": "2025-08-21T17:49:40.991Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 6,
+              "Title": "ClientProfile.cshtml",
+              "DocumentMoniker": "C:\\Advatek\\advProjects\\AccessHomeCare\\Projects\\AHC_Web\\WebFrontEnd\\Views\\Client\\ClientProfile.cshtml",
+              "RelativeDocumentMoniker": "WebFrontEnd\\Views\\Client\\ClientProfile.cshtml",
+              "ToolTip": "C:\\Advatek\\advProjects\\AccessHomeCare\\Projects\\AHC_Web\\WebFrontEnd\\Views\\Client\\ClientProfile.cshtml",
+              "RelativeToolTip": "WebFrontEnd\\Views\\Client\\ClientProfile.cshtml",
+              "ViewState": "AgIAAG0AAAAAAAAAAAAUwIYAAABTAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000759|",
+              "WhenOpened": "2025-08-20T12:31:42.959Z",
               "EditorCaption": ""
             },
             {
@@ -107,7 +163,7 @@
               "RelativeDocumentMoniker": "Repository\\ClientRepo.cs",
               "ToolTip": "C:\\Advatek\\advProjects\\AccessHomeCare\\Projects\\AHC_Web\\Repository\\ClientRepo.cs",
               "RelativeToolTip": "Repository\\ClientRepo.cs",
-              "ViewState": "AgIAAAYAAAAAAAAAAAAAABIAAAAcAAAAAAAAAA==",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAAEkAAAAMAAAAAAAAAA==",
               "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
               "WhenOpened": "2025-08-20T12:20:16.471Z",
               "EditorCaption": ""
@@ -120,7 +176,7 @@
               "RelativeDocumentMoniker": "Service\\ClientService.cs",
               "ToolTip": "C:\\Advatek\\advProjects\\AccessHomeCare\\Projects\\AHC_Web\\Service\\ClientService.cs",
               "RelativeToolTip": "Service\\ClientService.cs",
-              "ViewState": "AgIAAAAAAAAAAAAAAAAIwBYAAAAeAAAAAAAAAA==",
+              "ViewState": "AgIAABMAAAAAAAAAAAAqwCoAAAAMAAAAAAAAAA==",
               "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
               "WhenOpened": "2025-08-20T12:19:23.264Z",
               "EditorCaption": ""
@@ -133,72 +189,33 @@
               "RelativeDocumentMoniker": "WebFrontEnd\\Controllers\\ClientController.cs",
               "ToolTip": "C:\\Advatek\\advProjects\\AccessHomeCare\\Projects\\AHC_Web\\WebFrontEnd\\Controllers\\ClientController.cs",
               "RelativeToolTip": "WebFrontEnd\\Controllers\\ClientController.cs",
-              "ViewState": "AgIAABgAAAAAAAAAAAAAACoAAAAMAAAAAAAAAA==",
+              "ViewState": "AgIAABUAAAAAAAAAAAAAADUAAAAAAAAAAAAAAA==",
               "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
               "WhenOpened": "2025-08-19T18:48:28.862Z",
               "EditorCaption": ""
             },
             {
               "$type": "Document",
-              "DocumentIndex": 8,
-              "Title": "Index.cshtml",
-              "DocumentMoniker": "C:\\Advatek\\advProjects\\AccessHomeCare\\Projects\\AHC_Web\\WebFrontEnd\\Views\\Setup\\Index.cshtml",
-              "RelativeDocumentMoniker": "WebFrontEnd\\Views\\Setup\\Index.cshtml",
-              "ToolTip": "C:\\Advatek\\advProjects\\AccessHomeCare\\Projects\\AHC_Web\\WebFrontEnd\\Views\\Setup\\Index.cshtml",
-              "RelativeToolTip": "WebFrontEnd\\Views\\Setup\\Index.cshtml",
-              "ViewState": "AgIAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA==",
+              "DocumentIndex": 3,
+              "Title": "EditClientProfile.cshtml",
+              "DocumentMoniker": "C:\\Advatek\\advProjects\\AccessHomeCare\\Projects\\AHC_Web\\WebFrontEnd\\Views\\Client\\EditClientProfile.cshtml",
+              "RelativeDocumentMoniker": "WebFrontEnd\\Views\\Client\\EditClientProfile.cshtml",
+              "ToolTip": "C:\\Advatek\\advProjects\\AccessHomeCare\\Projects\\AHC_Web\\WebFrontEnd\\Views\\Client\\EditClientProfile.cshtml",
+              "RelativeToolTip": "WebFrontEnd\\Views\\Client\\EditClientProfile.cshtml",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAABwAAAAAAAAAAAAAAA==",
               "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000759|",
-              "WhenOpened": "2025-08-19T18:28:44.879Z",
-              "EditorCaption": ""
-            },
-            {
-              "$type": "Document",
-              "DocumentIndex": 7,
-              "Title": "HomeController.cs",
-              "DocumentMoniker": "C:\\Advatek\\advProjects\\AccessHomeCare\\Projects\\AHC_Web\\WebFrontEnd\\Controllers\\HomeController.cs",
-              "RelativeDocumentMoniker": "WebFrontEnd\\Controllers\\HomeController.cs",
-              "ToolTip": "C:\\Advatek\\advProjects\\AccessHomeCare\\Projects\\AHC_Web\\WebFrontEnd\\Controllers\\HomeController.cs",
-              "RelativeToolTip": "WebFrontEnd\\Controllers\\HomeController.cs",
-              "ViewState": "AgIAAAAAAAAAAAAAAAAAAA8AAAAVAAAAAAAAAA==",
-              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
-              "WhenOpened": "2025-08-19T11:47:37.629Z",
+              "WhenOpened": "2025-08-21T18:09:03.095Z",
               "EditorCaption": ""
             },
             {
               "$type": "Document",
               "DocumentIndex": 10,
-              "Title": "Site.css",
-              "DocumentMoniker": "C:\\Advatek\\advProjects\\AccessHomeCare\\Projects\\AHC_Web\\WebFrontEnd\\Content\\Site.css",
-              "RelativeDocumentMoniker": "WebFrontEnd\\Content\\Site.css",
-              "ToolTip": "C:\\Advatek\\advProjects\\AccessHomeCare\\Projects\\AHC_Web\\WebFrontEnd\\Content\\Site.css",
-              "RelativeToolTip": "WebFrontEnd\\Content\\Site.css",
-              "ViewState": "AgIAAAkAAAAAAAAAAAAAABQAAAAGAAAAAAAAAA==",
-              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.003000|",
-              "WhenOpened": "2025-08-19T16:44:28.59Z",
-              "EditorCaption": ""
-            },
-            {
-              "$type": "Document",
-              "DocumentIndex": 6,
-              "Title": "AccountController.cs",
-              "DocumentMoniker": "C:\\Advatek\\advProjects\\AccessHomeCare\\Projects\\AHC_Web\\WebFrontEnd\\Controllers\\AccountController.cs",
-              "RelativeDocumentMoniker": "WebFrontEnd\\Controllers\\AccountController.cs",
-              "ToolTip": "C:\\Advatek\\advProjects\\AccessHomeCare\\Projects\\AHC_Web\\WebFrontEnd\\Controllers\\AccountController.cs",
-              "RelativeToolTip": "WebFrontEnd\\Controllers\\AccountController.cs",
-              "ViewState": "AgIAAEcAAAAAAAAAAAASwFgAAAAJAAAAAAAAAA==",
-              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
-              "WhenOpened": "2025-08-19T12:58:08.414Z",
-              "EditorCaption": ""
-            },
-            {
-              "$type": "Document",
-              "DocumentIndex": 9,
               "Title": "Index.cshtml",
               "DocumentMoniker": "C:\\Advatek\\advProjects\\AccessHomeCare\\Projects\\AHC_Web\\WebFrontEnd\\Views\\Home\\Index.cshtml",
               "RelativeDocumentMoniker": "WebFrontEnd\\Views\\Home\\Index.cshtml",
               "ToolTip": "C:\\Advatek\\advProjects\\AccessHomeCare\\Projects\\AHC_Web\\WebFrontEnd\\Views\\Home\\Index.cshtml",
               "RelativeToolTip": "WebFrontEnd\\Views\\Home\\Index.cshtml",
-              "ViewState": "AgIAAJYAAAAAAAAAAAAAAJ4AAABBAAAAAAAAAA==",
+              "ViewState": "AgIAABUAAAAAAAAAAAAAAKwAAABGAAAAAAAAAA==",
               "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000759|",
               "WhenOpened": "2025-08-19T11:47:42.345Z",
               "EditorCaption": ""
