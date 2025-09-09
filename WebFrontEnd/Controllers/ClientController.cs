@@ -30,20 +30,39 @@ namespace WebFrontEnd.Controllers
             "HIDE"
         };
 
+        public List<string> units = new List<string>
+        {
+            "Hours",
+            "Kms",
+            "Days",
+            "KmTrip",
+            "KmNone",
+            "HrWeek",
+        };
 
+        public List<string> period = new List<string>
+        {
+            "Day",
+            "Week",
+            "Month",
+            "Year"
+        };
         public ActionResult Index()
         {
+            ViewBag.ActiveSection = "Client";
             return View();
         }
 
         #region Client
         public ActionResult ClientProfile()
         {
+            ViewBag.ActiveSection = "Client";
             return View(service.GetClients());
         }
 
         public ActionResult EditClientProfile(string id)
         {
+            ViewBag.ActiveSection = "Client";
             if (id == null)
                 return RedirectToAction("ClientProfile");
 
@@ -69,7 +88,7 @@ namespace WebFrontEnd.Controllers
         [HttpPost]
         public ActionResult EditClientProfile(Client info)
         {
-
+            ViewBag.ActiveSection = "Client";
 
             //ViewBag.IndID = info.IndividualId;
             //ViewBag.ClientsEntriesNotes = service.GetClientEntries(id, "SCHED");
@@ -80,7 +99,67 @@ namespace WebFrontEnd.Controllers
 
             if (ModelState.IsValid)
             {
-
+                if (info.Address == null)
+                {
+                    info.Address = " ";
+                }
+                if (info.TelHome == null)
+                {
+                    info.TelHome = " ";
+                }
+                if (info.TelCell == null)
+                {
+                    info.TelCell = " ";
+                }
+                if (info.TelAlt == null)
+                {
+                    info.TelAlt = " ";
+                }
+                if (info.ContactEmail == null)
+                {
+                    info.ContactEmail = " ";
+                }
+                if (info.NextofKin == null)
+                {
+                    info.NextofKin = " ";
+                }
+                if (info.TelNextOfKin == null)
+                {
+                    info.TelNextOfKin = " ";
+                }
+                if (info.TelNextOfKin2 == null)
+                {
+                    info.TelNextOfKin2 = " ";
+                }
+                if (info.DoctorName == null)
+                {
+                    info.DoctorName = " ";
+                }
+                if (info.TelDoctor == null)
+                {
+                    info.TelDoctor = " ";
+                }
+                if (info.TelDoctor2 == null)
+                {
+                    info.TelDoctor2 = " ";
+                }
+                if (info.SocialWrkName == null)
+                {
+                    info.SocialWrkName = " ";
+                }
+                if (info.TelSocialWrk == null)
+                {
+                    info.TelSocialWrk = " ";
+                }
+                if (info.TelSocialWrk2 == null)
+                {
+                    info.TelSocialWrk2 = " ";
+                }
+                if (info.Comments == null)
+                {
+                    info.Comments = " ";
+                }
+                
 
                 if (!service.EditClientProfile(info))
                 {
@@ -88,13 +167,24 @@ namespace WebFrontEnd.Controllers
                     ViewBag.Msg = "There was a problem editing that Client, please check your connection and try again or contact your systems administrator.";
                     return View(info);
                 }
-
                 return RedirectToAction("ClientProfile");
             }
 
             return View(info);
         }
 
+        public ActionResult EditServiceDetails(string servID, string indID, string reqID)
+        {
+            ViewBag.ActiveSection = "Client";
+            var serviceDetail = service.GetClientServiceDetail(servID, indID, reqID);
+
+            ViewBag.Payees = service.GetPayees();
+            ViewBag.ServiceMaster = service.GetAllServiceMaster();
+            ViewBag.ServiceUnits = units;
+            ViewBag.Period = period;
+
+            return View(serviceDetail);
+        }
         //public ActionResult AddEmployee()
         //{
         //    ViewBag.Departments = service.GetDepartments();

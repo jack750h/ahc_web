@@ -28,11 +28,26 @@ namespace Service
             return repo.GetClient(id);
         }
 
+        public ServiceDetails GetClientServiceDetail(string servID, string indID, string reqID)
+        {
+            return repo.GetClientServiceDetail(servID, indID, reqID);
+        }
+        
+
         public List<ClientEntries> GetClientEntries(string id, string type)
         {
             return repo.GetClientEntries(id, type);
         }
+
+        public List<Payees> GetPayees()
+        {
+            return repo.GetPayees();
+        }
         
+        public List<ServiceMaster> GetAllServiceMaster()
+        {
+            return repo.GetAllServiceMaster();
+        }
         public List<ServiceDetails> GetClientServiceDetails(string id)
         {
             return repo.GetClientServiceDetails(id);

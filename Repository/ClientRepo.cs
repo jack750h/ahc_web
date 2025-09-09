@@ -93,6 +93,60 @@ namespace Repository
                 Comments = GetStringOrSpace(row["Comments"])
             };
         }
+        
+                  
+        private static ServiceDetails PopulateServiceDetailObj(DataRow row)
+        {
+            return new ServiceDetails
+            {
+                IndividualId = row["IndividualId"]?.ToString()?.Trim() ?? string.Empty,
+                ServiceId = row["ServiceId"]?.ToString()?.Trim() ?? string.Empty,
+                RequisitionId = row["RequisitionId"]?.ToString()?.Trim() ?? string.Empty,
+                StartDate = row["StartDate"] as DateTime? ?? DateTime.MinValue,
+                EndDate = row["EndDate"] as DateTime? ?? DateTime.MinValue,
+                ServiceUnits = row["ServiceUnits"]?.ToString()?.Trim() ?? string.Empty,
+                WeeklyAmount = ParseDecimal(row["WeeklyAmount"]),
+                ServiceRate = ParseDecimal(row["ServiceRate"]),
+                RecreatMoney = ParseDecimal(row["RecreatMoney"]),
+                ClientContribUnits = row["ClientContribUnits"]?.ToString()?.Trim() ?? string.Empty,
+                ClientContribAmount = ParseDecimal(row["ClientContribAmount"]),
+                MileageIndic = row["MileageIndic"]?.ToString()?.Trim() ?? string.Empty,
+                PayeeId = row["PayeeId"]?.ToString()?.Trim() ?? string.Empty,
+                Comments = row["Comments"]?.ToString()?.Trim() ?? string.Empty,
+                Other1 = row["Other1"]?.ToString()?.Trim() ?? string.Empty,
+                Other2 = row["Other2"]?.ToString()?.Trim() ?? string.Empty,
+                ClientContribPayee = row["ClientContribPayee"]?.ToString()?.Trim() ?? string.Empty,
+                OtherCostTransMedical = ParseDecimal(row["OtherCostTransMedical"]),
+                OtherCostTransDaycare = ParseDecimal(row["OtherCostTransDaycare"]),
+                OtherCostTransOther = ParseDecimal(row["OtherCostTransOther"]),
+                OtherCostMeals = ParseDecimal(row["OtherCostMeals"]),
+                OtherCostAdmin = ParseDecimal(row["OtherCostAdmin"]),
+                OtherCostSundry = ParseDecimal(row["OtherCostSundry"]),
+                OtherCostLodging = ParseDecimal(row["OtherCostLodging"]),
+                OtherCostParking = ParseDecimal(row["OtherCostParking"]),
+                StaffPaidMileage = ParseInt(row["StaffPaidMileage"])
+            };
+        }
+
+        public ServiceDetails GetClientServiceDetail(string servID, string indID, string reqID)
+        {
+            List<ServiceDetails> functions = new List<ServiceDetails>();
+
+            List<ParmStruct> parms = new List<ParmStruct>
+            {
+                new ParmStruct("@ServID", SqlDbType.VarChar, 70, servID, ParameterDirection.Input),
+                new ParmStruct("@IndID", SqlDbType.VarChar, 70, indID, ParameterDirection.Input),
+                new ParmStruct("@ReqID", SqlDbType.VarChar, 70, reqID, ParameterDirection.Input)
+            };
+
+            DataTable dt = db.GetData("spGetServiceDetail", parms);
+
+            if (dt.Rows.Count == 0)
+                return null;
+
+            return PopulateServiceDetailObj(dt.Rows[0]);
+
+        }
 
         private static string GetStringOrSpace(object value)
         {
@@ -212,5 +266,51 @@ namespace Repository
             return db.SendData("spEditClientProfile", parms) > 0;
         }
 
+        public List<Payees> GetPayees()
+        {
+            List<Payees> functions = new List<Payees>();
+
+            DataTable dt = db.GetData("spGetPayees");
+
+            foreach (DataRow row in dt.Rows)
+            {
+                functions.Add(
+                        new Payees
+                        {
+                            PayeeId = row["PayeeId"]?.ToString()?.Trim() ?? string.Empty,
+                            PayeeName = row["PayeeName"]?.ToString()?.Trim() ?? string.Empty,
+                            Address = row["Address"]?.ToString()?.Trim() ?? string.Empty,
+                            PayeeInfo1 = row["PayeeInfo1"]?.ToString()?.Trim() ?? string.Empty,
+                            PayeeInfo2 = row["PayeeInfo2"]?.ToString()?.Trim() ?? string.Empty
+                        }
+                    );
+            }
+            return functions;
+        }
+
+        
+        public List<ServiceMaster> GetAllServiceMaster()
+        {
+            List<ServiceMaster> functions = new List<ServiceMaster>();
+
+            DataTable dt = db.GetData("spGetAllServiceMaster");
+
+            foreach (DataRow row in dt.Rows)
+            {
+                functions.Add(
+                        new ServiceMaster
+                        {
+                            ServiceId = row["ServiceId"]?.ToString()?.Trim() ?? string.Empty,
+                            ServiceName = row["ServiceName"]?.ToString()?.Trim() ?? string.Empty,
+                            ServiceType = row["ServiceType"]?.ToString()?.Trim() ?? string.Empty,
+                            ServiceUnits = row["ServiceUnits"]?.ToString()?.Trim() ?? string.Empty,
+                            ServiceRate = ParseDecimal(row["ServiceRate"]),
+                            ClientContribUnits = row["ClientContribUnits"]?.ToString()?.Trim() ?? string.Empty,
+                            ClientContribRate = ParseDecimal(row["ClientContribRate"])
+                        }
+                    );
+            }
+            return functions;
+        }
     }
 }

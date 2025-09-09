@@ -16,3 +16,12 @@ C:\Users\DevelopmentStudent1\Desktop\KildareTimeWin\DAL\obj\Release\DAL.csproj.C
 C:\Users\DevelopmentStudent1\Desktop\KildareTimeWin\DAL\obj\Release\DAL.csproj.Up2Date
 C:\Users\DevelopmentStudent1\Desktop\KildareTimeWin\DAL\obj\Release\DAL.dll
 C:\Users\DevelopmentStudent1\Desktop\KildareTimeWin\DAL\obj\Release\DAL.pdb
+C:\Advatek\advProjects\AccessHomeCare\Projects\AHC_Web\DAL\bin\Release\DAL.dll
+C:\Advatek\advProjects\AccessHomeCare\Projects\AHC_Web\DAL\bin\Release\DAL.pdb
+C:\Advatek\advProjects\AccessHomeCare\Projects\AHC_Web\DAL\bin\Release\Types.dll
+C:\Advatek\advProjects\AccessHomeCare\Projects\AHC_Web\DAL\bin\Release\Types.pdb
+C:\Advatek\advProjects\AccessHomeCare\Projects\AHC_Web\DAL\obj\Release\DAL.csproj.AssemblyReference.cache
+C:\Advatek\advProjects\AccessHomeCare\Projects\AHC_Web\DAL\obj\Release\DAL.csproj.CoreCompileInputs.cache
+C:\Advatek\advProjects\AccessHomeCare\Projects\AHC_Web\DAL\obj\Release\DAL.csproj.Up2Date
+C:\Advatek\advProjects\AccessHomeCare\Projects\AHC_Web\DAL\obj\Release\DAL.dll
+C:\Advatek\advProjects\AccessHomeCare\Projects\AHC_Web\DAL\obj\Release\DAL.pdb

@@ -1,0 +1,168 @@
+﻿@model Model.ServiceDetails
+
+@{
+    ViewBag.Title = "Edit Client Profile";
+}
+
+<div class="card">
+    <div class="card-body">
+        <a class="btn btn-secondary" href="@Url.Action("ClientProfile")">
+            <i class="fa-solid fa-arrow-left"></i> <span class="d-none d-md-inline-block ms-1">Go Back</span>
+        </a>
+
+        <h2 class="text-center fw-bold">
+            <i class="fa-solid fa-user sitecolor me-1"></i> @ViewBag.Title
+        </h2>
+
+        <hr class="mb-3" />
+
+        <form enctype="multipart/form-data" method="post">
+            @Html.AntiForgeryToken()
+
+            <div class="text-danger text-center my-2">
+                @ViewBag.Msg
+            </div>
+
+            @Html.HiddenFor(model => model.IndividualId)
+
+            <div class="w-75 mx-auto">
+
+                <div class="tab-content" id="employeeTabsContent">
+                    <div class="tab-pane fade show active" id="personal-info" role="tabpanel" aria-labelledby="personal-tab">
+                        @*<h3 class="text-center">Client Profile</h3>*@
+
+                        <div class="form-horizontal w-75 mx-auto flex-row row">
+                            <div class="col-12 col-md-6 mb-2">
+                                @Html.LabelFor(model => model.PayeeId, htmlAttributes: new { @class = "control-label" })
+                                @Html.DropDownListFor(model => model.PayeeId, new SelectList(ViewBag.Payees, "PayeeId", "PayeeId"), "", new { @class = "form-control" })
+                                @Html.ValidationMessageFor(model => model.PayeeId, "", new { @class = "text-danger" })
+                            </div>
+                            <div class="col-12 col-md-6 mb-2">
+                                @Html.LabelFor(model => model.ServiceId, htmlAttributes: new { @class = "control-label" })
+                                @Html.DropDownListFor(model => model.ServiceId, new SelectList(ViewBag.ServiceMaster, "ServiceId", "ServiceId"), "", new { @class = "form-control" })
+                                @Html.ValidationMessageFor(model => model.ServiceId, "", new { @class = "text-danger" })
+                            </div>
+                            <div class="col-12 col-md-6 mb-2">
+                                @Html.LabelFor(model => model.RequisitionId, htmlAttributes: new { @class = "control-label" })
+                                @Html.EditorFor(model => model.RequisitionId, new { htmlAttributes = new { @class = "form-control" } })
+                                @Html.ValidationMessageFor(model => model.RequisitionId, "", new { @class = "text-danger" })
+                            </div>
+                            <div class="col-12 col-md-6 mb-2">
+                                @Html.Label("Start Date", htmlAttributes: new { @class = "control-label" })
+                                <input type="date" name="startDate" class="form-control" value="@Model.StartDate?.ToString(" yyyy-MM-dd")" />
+                            </div>
+                            <div class="col-12 col-md-6 mb-2">
+                                @Html.Label("End Date", htmlAttributes: new { @class = "control-label" })
+                                <input type="date" name="endDate" class="form-control" value="@Model.EndDate?.ToString(" yyyy-MM-dd")" />
+                            </div>
+                            <div class="col-12 col-md-6 mb-2">
+                                @Html.LabelFor(model => model.ServiceUnits, htmlAttributes: new { @class = "control-label" })
+                                @Html.DropDownListFor(model => model.ServiceUnits, new SelectList(ViewBag.ServiceUnits), "", new { @class = "form-control" })
+                                @Html.ValidationMessageFor(model => model.ServiceUnits, "", new { @class = "text-danger" })
+                            </div>
+                            <div class="col-12 col-md-6 mb-2">
+                                @Html.LabelFor(model => model.WeeklyAmount, htmlAttributes: new { @class = "control-label" })
+                                @Html.EditorFor(model => model.WeeklyAmount, new { htmlAttributes = new { @class = "form-control" } })
+                                @Html.ValidationMessageFor(model => model.WeeklyAmount, "", new { @class = "text-danger" })
+                            </div>
+                            <div class="col-12 col-md-6 mb-2">
+                                @Html.LabelFor(model => model.ClientContribUnits, htmlAttributes: new { @class = "control-label" })
+                                @Html.DropDownListFor(model => model.ClientContribUnits, new SelectList(ViewBag.Period), "", new { @class = "form-control" })
+                                @Html.ValidationMessageFor(model => model.ClientContribUnits, "", new { @class = "text-danger" })
+                            </div>
+                            <div class="col-12 col-md-6 mb-2">
+                                @Html.LabelFor(model => model.ServiceRate, htmlAttributes: new { @class = "control-label" })
+                                @Html.EditorFor(model => model.ServiceRate, new { htmlAttributes = new { @class = "form-control" } })
+                                @Html.ValidationMessageFor(model => model.ServiceRate, "", new { @class = "text-danger" })
+                            </div>
+                            <div class="col-12 col-md-6 mb-2">
+                                @Html.LabelFor(model => model.RecreatMoney, htmlAttributes: new { @class = "control-label" })
+                                @Html.EditorFor(model => model.RecreatMoney, new { htmlAttributes = new { @class = "form-control" } })
+                                @Html.ValidationMessageFor(model => model.RecreatMoney, "", new { @class = "text-danger" })
+                            </div>
+                            <div class="col-12 col-md-6 mb-2">
+                                @Html.LabelFor(model => model.ClientContribAmount, htmlAttributes: new { @class = "control-label" })
+                                @Html.EditorFor(model => model.ClientContribAmount, new { htmlAttributes = new { @class = "form-control" } })
+                                @Html.ValidationMessageFor(model => model.ClientContribAmount, "", new { @class = "text-danger" })
+                            </div>
+                            <div class="col-12 col-md-6 mb-2">
+                                @Html.LabelFor(model => model.ClientContribPayee, htmlAttributes: new { @class = "control-label" })
+                                @Html.DropDownListFor(model => model.ClientContribPayee, new SelectList(ViewBag.Payees, "PayeeId", "PayeeId"), "", new { @class = "form-control" })
+                                @Html.ValidationMessageFor(model => model.ClientContribPayee, "", new { @class = "text-danger" })
+                            </div>
+                            <div class="col-12 col-md-6 mb-2">
+                                @Html.LabelFor(model => model.OtherCostTransMedical, htmlAttributes: new { @class = "control-label" })
+                                @Html.EditorFor(model => model.OtherCostTransMedical, new { htmlAttributes = new { @class = "form-control" } })
+                                @Html.ValidationMessageFor(model => model.OtherCostTransMedical, "", new { @class = "text-danger" })
+                            </div>
+                            <div class="col-12 col-md-6 mb-2">
+                                @Html.LabelFor(model => model.OtherCostTransDaycare, htmlAttributes: new { @class = "control-label" })
+                                @Html.EditorFor(model => model.OtherCostTransDaycare, new { htmlAttributes = new { @class = "form-control" } })
+                                @Html.ValidationMessageFor(model => model.OtherCostTransDaycare, "", new { @class = "text-danger" })
+                            </div>
+                            <div class="col-12 col-md-6 mb-2">
+                                @Html.LabelFor(model => model.OtherCostTransOther, htmlAttributes: new { @class = "control-label" })
+                                @Html.EditorFor(model => model.OtherCostTransOther, new { htmlAttributes = new { @class = "form-control" } })
+                                @Html.ValidationMessageFor(model => model.OtherCostTransOther, "", new { @class = "text-danger" })
+                            </div>
+                            <div class="col-12 col-md-6 mb-2">
+                                @Html.LabelFor(model => model.OtherCostMeals, htmlAttributes: new { @class = "control-label" })
+                                @Html.EditorFor(model => model.OtherCostMeals, new { htmlAttributes = new { @class = "form-control" } })
+                                @Html.ValidationMessageFor(model => model.OtherCostMeals, "", new { @class = "text-danger" })
+                            </div>
+                            <div class="col-12 col-md-6 mb-2">
+                                @Html.LabelFor(model => model.OtherCostAdmin, htmlAttributes: new { @class = "control-label" })
+                                @Html.EditorFor(model => model.OtherCostAdmin, new { htmlAttributes = new { @class = "form-control" } })
+                                @Html.ValidationMessageFor(model => model.OtherCostAdmin, "", new { @class = "text-danger" })
+                            </div>
+                            <div class="col-12 col-md-6 mb-2">
+                                @Html.LabelFor(model => model.OtherCostSundry, htmlAttributes: new { @class = "control-label" })
+                                @Html.EditorFor(model => model.OtherCostSundry, new { htmlAttributes = new { @class = "form-control" } })
+                                @Html.ValidationMessageFor(model => model.OtherCostSundry, "", new { @class = "text-danger" })
+                            </div>
+                            <div class="col-12 col-md-6 mb-2">
+                                @Html.LabelFor(model => model.OtherCostParking, htmlAttributes: new { @class = "control-label" })
+                                @Html.EditorFor(model => model.OtherCostParking, new { htmlAttributes = new { @class = "form-control" } })
+                                @Html.ValidationMessageFor(model => model.OtherCostParking, "", new { @class = "text-danger" })
+                            </div>
+                            <div class="form-check col-12 col-md-6 mb-2">
+                                <input type="checkbox"
+                                       class="form-check-input"
+                                       id="StaffPaidMileage"
+                                       name="StaffPaidMileage"
+                                       value="1"
+                                       @(Model.StaffPaidMileage == 1 ? "checked" : "") />
+                                <input type="hidden" name="StaffPaidMileage" value="0" />
+                                <label class="form-check-label" for="StaffPaidMileage">
+                                    Staff Paid km?
+                                </label>
+                            </div>
+                            <div class="col-12 col-md-6 mb-2">
+                                @Html.LabelFor(model => model.Other1, htmlAttributes: new { @class = "control-label" })
+                                @Html.EditorFor(model => model.Other1, new { htmlAttributes = new { @class = "form-control" } })
+                                @Html.ValidationMessageFor(model => model.Other1, "", new { @class = "text-danger" })
+                            </div>
+                            <div class="col-12 col-md-6 mb-2">
+                                @Html.LabelFor(model => model.Other2, htmlAttributes: new { @class = "control-label" })
+                                @Html.EditorFor(model => model.Other2, new { htmlAttributes = new { @class = "form-control" } })
+                                @Html.ValidationMessageFor(model => model.Other2, "", new { @class = "text-danger" })
+                            </div>
+                        </div>
+                    </div>
+
+                </div>
+            </div>
+
+            <div class="d-flex flex-row justify-content-center my-4">
+                <a href="@Url.Action("ClientProfile")" class="btn btn-secondary mx-3">
+                    <i class="fa-solid fa-times me-2"></i> Cancel
+                </a>
+                <button type="submit" class="btn btn-success mx-3">
+                    <i class="fa-solid fa-plus me-2"></i> Submit
+                </button>
+            </div>
+
+        </form>
+    </div>
+</div>
+

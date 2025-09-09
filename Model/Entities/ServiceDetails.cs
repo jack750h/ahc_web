@@ -9,18 +9,23 @@ namespace Model
 {
     public class ServiceDetails
     {
+        [Required]
         [Display(Name = "Individual Id")]
         public string IndividualId { get; set; }
 
+        [Required]
         [Display(Name = "Svc.Id")]
         public string ServiceId { get; set; }
 
+        [Required]
         [Display(Name = "Req.Id")]
         public string RequisitionId { get; set; }
 
+        [Required]
         [Display(Name = "Start")]
         public DateTime StartDate { get; set; }
 
+        [Required]
         [Display(Name = "End")]
         public DateTime EndDate { get; set; }
 

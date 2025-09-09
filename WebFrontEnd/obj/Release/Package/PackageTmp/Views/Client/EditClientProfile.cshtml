@@ -1,0 +1,445 @@
+﻿@model Model.Client
+
+@{
+    ViewBag.Title = "Edit Client Profile";
+}
+
+<div class="card">
+    <div class="card-body">
+        <a class="btn btn-secondary" href="@Url.Action("ClientProfile")">
+            <i class="fa-solid fa-arrow-left"></i> <span class="d-none d-md-inline-block ms-1">Go Back</span>
+        </a>
+
+        <h2 class="text-center fw-bold">
+            <i class="fa-solid fa-user sitecolor me-1"></i> @ViewBag.Title
+        </h2>
+
+        <hr class="mb-3" />
+
+        <form enctype="multipart/form-data" method="post">
+            @Html.AntiForgeryToken()
+
+            <div class="text-danger text-center my-2">
+                @ViewBag.Msg
+            </div>
+
+            @Html.HiddenFor(model => model.IndividualId)
+
+            <div class="w-100 mx-auto">
+
+                <ul class="nav nav-tabs mb-3" id="employeeTabs" role="tablist">
+                    <li class="nav-item" role="presentation">
+                        <button class="nav-link active site-tab" id="personal-tab" data-bs-toggle="tab" data-bs-target="#personal-info"
+                                type="button" role="tab" aria-controls="personal-info" aria-selected="true">
+                            Client Profile
+                        </button>
+                    </li>
+                    <li class="nav-item" role="presentation">
+                        <button class="nav-link site-tab" id="rates-tab" data-bs-toggle="tab" data-bs-target="#rates-codes"
+                                type="button" role="tab" aria-controls="rates-codes" aria-selected="false">
+                            Service Info
+                        </button>
+                    </li>
+                    <li class="nav-item" role="presentation">
+                        <button class="nav-link site-tab" id="misc-tab" data-bs-toggle="tab" data-bs-target="#misc-info"
+                                type="button" role="tab" aria-controls="misc-info" aria-selected="false">
+                            Notes
+                        </button>
+                    </li>
+                    <li class="nav-item" role="presentation">
+                        <button class="nav-link site-tab" id="stores-tab" data-bs-toggle="tab" data-bs-target="#stores"
+                                type="button" role="tab" aria-controls="stores" aria-selected="false">
+                            Events
+                        </button>
+                    </li>
+                </ul>
+
+                <div class="tab-content" id="employeeTabsContent">
+                    <div class="tab-pane fade show active" id="personal-info" role="tabpanel" aria-labelledby="personal-tab">
+                        @*<h3 class="text-center">Client Profile</h3>*@
+
+                        <div class="form-horizontal w-100 mx-auto flex-row row">
+                            <div class="col-12 col-md-6 mb-2">
+                                @Html.LabelFor(model => model.LastName, htmlAttributes: new { @class = "control-label" })
+                                @Html.EditorFor(model => model.LastName, new { htmlAttributes = new { @class = "form-control" } })
+                                @Html.ValidationMessageFor(model => model.LastName, "", new { @class = "text-danger" })
+                            </div>
+                            <div class="col-12 col-md-6 mb-2">
+                                @Html.LabelFor(model => model.FirstName, htmlAttributes: new { @class = "control-label" })
+                                @Html.EditorFor(model => model.FirstName, new { htmlAttributes = new { @class = "form-control" } })
+                                @Html.ValidationMessageFor(model => model.FirstName, "", new { @class = "text-danger" })
+                            </div>
+                            <div class="col-12 col-md-6 mb-2">
+                                @Html.LabelFor(model => model.Address, htmlAttributes: new { @class = "control-label" })
+                                @Html.EditorFor(model => model.Address, new { htmlAttributes = new { @class = "form-control" } })
+                                @Html.ValidationMessageFor(model => model.Address, "", new { @class = "text-danger" })
+                            </div>
+                            <div class="col-12 col-md-6 mb-2">
+                                @Html.LabelFor(model => model.TelHome, htmlAttributes: new { @class = "control-label" })
+                                @Html.EditorFor(model => model.TelHome, new { htmlAttributes = new { @class = "form-control" } })
+                                @Html.ValidationMessageFor(model => model.TelHome, "", new { @class = "text-danger" })
+                            </div>
+                            <div class="col-12 col-md-6 mb-2">
+                                @Html.LabelFor(model => model.DoctorName, htmlAttributes: new { @class = "control-label" })
+                                @Html.EditorFor(model => model.DoctorName, new { htmlAttributes = new { @class = "form-control" } })
+                                @Html.ValidationMessageFor(model => model.DoctorName, "", new { @class = "text-danger" })
+                            </div>
+                            <div class="col-12 col-md-6 mb-2">
+                                @Html.LabelFor(model => model.TelDoctor2, htmlAttributes: new { @class = "control-label" })
+                                @Html.DropDownListFor(model => model.TelDoctor2, new SelectList(ViewBag.ClientStatus), new { @class = "form-control" })
+                                @Html.ValidationMessageFor(model => model.TelDoctor2, "", new { @class = "text-danger" })
+                            </div>
+                            <hr />
+                            <h5>Client Contact</h5>
+                            @*<hr />*@
+                            <div class="col-12 col-md-6 mb-2">
+                                @Html.LabelFor(model => model.TelCell, htmlAttributes: new { @class = "control-label" })
+                                @Html.EditorFor(model => model.TelCell, new { htmlAttributes = new { @class = "form-control" } })
+                                @Html.ValidationMessageFor(model => model.TelCell, "", new { @class = "text-danger" })
+                            </div>
+                            <div class="col-12 col-md-6 mb-2">
+                                @Html.LabelFor(model => model.TelAlt, htmlAttributes: new { @class = "control-label" })
+                                @Html.EditorFor(model => model.TelAlt, new { htmlAttributes = new { @class = "form-control" } })
+                                @Html.ValidationMessageFor(model => model.TelAlt, "", new { @class = "text-danger" })
+                            </div>
+                            <div class="col-12 col-md-6 mb-2">
+                                @Html.LabelFor(model => model.ContactEmail, htmlAttributes: new { @class = "control-label" })
+                                @Html.EditorFor(model => model.ContactEmail, new { htmlAttributes = new { @class = "form-control" } })
+                                @Html.ValidationMessageFor(model => model.ContactEmail, "", new { @class = "text-danger" })
+                            </div>
+                            <hr />
+                            <h5>Next Of Kin</h5>
+                            @*<hr />*@
+                            <div class="col-12 col-md-6 mb-2">
+                                @Html.LabelFor(model => model.NextofKin, htmlAttributes: new { @class = "control-label" })
+                                @Html.EditorFor(model => model.NextofKin, new { htmlAttributes = new { @class = "form-control" } })
+                                @Html.ValidationMessageFor(model => model.NextofKin, "", new { @class = "text-danger" })
+                            </div>
+                            <div class="col-12 col-md-6 mb-2">
+                                @Html.LabelFor(model => model.TelNextOfKin, htmlAttributes: new { @class = "control-label" })
+                                @Html.EditorFor(model => model.TelNextOfKin, new { htmlAttributes = new { @class = "form-control" } })
+                                @Html.ValidationMessageFor(model => model.TelNextOfKin, "", new { @class = "text-danger" })
+                            </div>
+                            <div class="col-12 col-md-6 mb-2">
+                                @Html.LabelFor(model => model.TelNextOfKin2, htmlAttributes: new { @class = "control-label" })
+                                @Html.EditorFor(model => model.TelNextOfKin2, new { htmlAttributes = new { @class = "form-control" } })
+                                @Html.ValidationMessageFor(model => model.TelNextOfKin2, "", new { @class = "text-danger" })
+                            </div>
+                            <hr />
+                            <h5>Social Worker</h5>
+                            @*<hr />*@
+                            <div class="col-12 col-md-6 mb-2">
+                                @Html.LabelFor(model => model.SocialWrkName, htmlAttributes: new { @class = "control-label" })
+                                @Html.EditorFor(model => model.SocialWrkName, new { htmlAttributes = new { @class = "form-control" } })
+                                @Html.ValidationMessageFor(model => model.SocialWrkName, "", new { @class = "text-danger" })
+                            </div>
+                            <div class="col-12 col-md-6 mb-2">
+                                @Html.LabelFor(model => model.TelSocialWrk, htmlAttributes: new { @class = "control-label" })
+                                @Html.EditorFor(model => model.TelSocialWrk, new { htmlAttributes = new { @class = "form-control" } })
+                                @Html.ValidationMessageFor(model => model.TelSocialWrk, "", new { @class = "text-danger" })
+                            </div>
+                            <div class="col-12 col-md-6 mb-2">
+                                @Html.LabelFor(model => model.TelSocialWrk2, htmlAttributes: new { @class = "control-label" })
+                                @Html.EditorFor(model => model.TelSocialWrk2, new { htmlAttributes = new { @class = "form-control" } })
+                                @Html.ValidationMessageFor(model => model.TelSocialWrk2, "", new { @class = "text-danger" })
+                            </div>
+                            <hr />
+                            <h5>Comment</h5>
+                            <div class="col-12 col-md-12 mb-2">
+                                @*@Html.LabelFor(model => model.Comments, htmlAttributes: new { @class = "control-label" })*@
+                                @Html.TextAreaFor(model => model.Comments, 4, 0, new { @class = "form-control" })
+                                @Html.ValidationMessageFor(model => model.Comments, "", new { @class = "text-danger" })
+                            </div>
+                        </div>
+                    </div>
+                    <div class="tab-pane fade" id="rates-codes" role="tabpanel" aria-labelledby="rates-tab">
+                        <h3 class="text-center">Service Info</h3>
+
+                        <div class="form-horizontal w-100 mx-auto flex-row row">
+
+                            @if (ViewBag.ServiceDetails.Count > 0)
+                            {
+                                <span class="alert alert-secondary d-inline-block d-lg-none text-center w-100">Swipe/scroll through the table to see more info!</span>
+                                <div style="width:100%; height:50vh; overflow:scroll;">
+                                    <table class="table">
+                                        <thead>
+                                            <tr class="sticky-top">
+                                                <th style="min-width: 170px;">Payee Id</th>
+                                                <th>Svc.Id</th>
+                                                <th>Req.Id</th>
+                                                <th style="min-width: 110px;">Start</th>
+                                                <th style="min-width: 110px;">End</th>
+                                                <th style="min-width: 100px;">Units</th>
+                                                <th>No. of Units</th>
+                                                <th>Period</th>
+                                                <th>Rate ($)</th>
+                                                <th>Recreation ($)</th>
+                                                <th>Client Contrib - ($)</th>
+                                                <th style="min-width: 200px;">Client Contrib Payee</th>
+                                                <th>Oth. Cost - Trans Medical</th>
+                                                <th>Oth. Cost - Trans Daycare</th>
+                                                <th>Oth. Cost - Trans Other</th>
+                                                <th>Oth. Cost - Meals</th>
+                                                <th>Oth. Cost - Admin</th>
+                                                <th>Oth. Cost - Sundry</th>
+                                                <th>Oth. Cost - Parking</th>
+                                                <th>Staff Paid km?</th>
+                                                <th>Comments</th>
+                                                <th>Other1</th>
+                                                <th>Other2</th>
+
+                                                <th style="position: sticky; right: 0;">Actions</th>
+
+                                            </tr>
+                                        </thead>
+                                        <tbody>
+                                            @foreach (var item in ViewBag.ServiceDetails)
+                                            {
+                                                <tr data-EmployeeID="@item.IndividualId">
+                                                    <td><span name="Note">@item.PayeeId</span> </td>
+                                                    <td><span name="PayeeId">@item.ServiceId</span> </td>
+                                                    <td><span name="RequisitionId">@item.RequisitionId</span> </td>
+                                                    <td><span name="StartDate">@(item.StartDate?.ToString("yyyy/MM/dd") ?? "")</span> </td>
+                                                    <td><span name="EndDate">@(item.EndDate?.ToString("yyyy/MM/dd") ?? "")</span> </td>
+                                                    <td><span name="ServiceUnits">@item.ServiceUnits</span> </td>
+                                                    <td><span name="WeeklyAmount">@item.WeeklyAmount.ToString("F2")</span> </td>
+                                                    <td><span name="ClientContribUnits">@item.ClientContribUnits</span> </td>
+                                                    <td><span name="ServiceRate">@item.ServiceRate.ToString("F2")</span> </td>
+                                                    <td><span name="RecreatMoney">@item.RecreatMoney.ToString("F2")</span> </td>
+                                                    <td><span name="ClientContribAmount">@item.ClientContribAmount.ToString("F2")</span> </td>
+                                                    <td><span name="ClientContribPayee">@item.ClientContribPayee</span> </td>
+                                                    <td><span name="OtherCostTransMedical">@item.OtherCostTransMedical.ToString("F2")</span> </td>
+                                                    <td><span name="OtherCostTransDaycare">@item.OtherCostTransDaycare.ToString("F2")</span> </td>
+                                                    <td><span name="OtherCostTransOther">@item.OtherCostTransOther.ToString("F2")</span> </td>
+                                                    <td><span name="OtherCostMeals">@item.OtherCostMeals.ToString("F2")</span> </td>
+                                                    <td><span name="OtherCostAdmin">@item.OtherCostAdmin.ToString("F2")</span> </td>
+                                                    <td><span name="OtherCostSundry">@item.OtherCostSundry.ToString("F2")</span> </td>
+                                                    <td><span name="OtherCostParking">@item.OtherCostParking.ToString("F2")</span> </td>
+                                                    <td><span name="StaffPaidMileage">@(item.StaffPaidMileage == 0 ? "No" : "Yes")</span></td>
+                                                    <td><span name="Comments">@item.Comments</span> </td>
+                                                    <td><span name="Other1">@item.Other1</span> </td>
+                                                    <td><span name="Other2">@item.Other2</span> </td>
+
+
+                                                    <td style="position: sticky; right: 0;">
+                                                        <a class="btn btn-warning" href="@Url.Action("EditServiceDetails", new {
+                                                                servID = item.ServiceId,
+                                                                indID = item.IndividualId,
+                                                                reqID = item.RequisitionId
+                                                            })">
+                                                            <i class="fa-solid fa-pen-to-square"></i> <span class="d-none d-md-inline-block ms-1">View/Edit</span>
+                                                        </a>
+                                                    </td>
+
+                                                </tr>
+                                            }
+                                        </tbody>
+                                    </table>
+                                </div>
+                            }
+                            else
+                            {
+                                <div class="alert alert-dark">No notes were found.</div>
+                            }
+
+                        </div>
+                    </div>
+                    <div class="tab-pane fade" id="misc-info" role="tabpanel" aria-labelledby="misc-tab">
+                        @*<h3 class="text-center">Notes</h3>*@
+                        <div class="form-horizontal w-100 mx-auto flex-row row">
+
+                            @if (ViewBag.ClientsEntriesNotes.Count > 0)
+                            {
+                                    <span class="alert alert-secondary d-inline-block d-lg-none text-center w-100">Swipe/scroll through the table to see more info!</span>
+                                    <div style="width:100%; height:50vh; overflow:scroll;">
+                                        <table class="table">
+                                            <thead>
+                                                <tr class="sticky-top">
+                                                    <th>
+                                                        Note
+                                                    </th>
+                                                    <th style="position: sticky; right: 0;">Actions</th>
+
+                                                </tr>
+                                            </thead>
+                                            <tbody>
+                                                @foreach (var item in ViewBag.ClientsEntriesNotes)
+                                                {
+                                                    <tr data-EmployeeID="@item.IndividualId">
+                                                        <td>
+                                                            <span name="Note">@item.EntryContent</span>
+                                                        </td>
+
+                                                            <td style="position: sticky; right: 0;">
+                                                                <a class="btn btn-warning" href="@Url.Action("EditClientEntry", new { id = item.IndividualId })">
+                                                                    <i class="fa-solid fa-pen-to-square"></i> <span class="d-none d-md-inline-block ms-1">Edit</span>
+                                                                </a>
+                                                            </td>
+
+                                                    </tr>
+                                                }
+                                            </tbody>
+                                        </table>
+                                    </div>
+                                }
+                                else
+                                {
+                                    <div class="alert alert-dark">No notes were found.</div>
+                                }
+                            </div>
+                    </div>
+                    <div class="tab-pane fade" id="stores" role="tabpanel" aria-labelledby="stores-tab">
+                        @*<h3 class="text-center">Events</h3>*@
+                        <div class="form-horizontal w-100 mx-auto flex-row row">
+
+                            @if (ViewBag.ClientsEntriesEvent.Count > 0)
+                            {
+                                <span class="alert alert-secondary d-inline-block d-lg-none text-center w-100">Swipe/scroll through the table to see more info!</span>
+                                <div style="width:100%; height:50vh; overflow:scroll;">
+                                    <table class="table">
+                                        <thead>
+                                            <tr class="sticky-top">
+                                                <th>
+                                                    Date
+                                                </th>
+                                                <th>
+                                                    Detail
+                                                </th>
+                                                <th style="position: sticky; right: 0;">Actions</th>
+
+                                            </tr>
+                                        </thead>
+                                        <tbody>
+                                            @foreach (var item in ViewBag.ClientsEntriesNotes)
+                                            {
+                                                <tr data-EmployeeID="@item.IndividualId">
+                                                    <td>
+                                                        <span name="Note">@item.EntryDate.ToString("yyyy/MM/dd")</span>
+                                                    </td>
+                                                    <td>
+                                                        <span name="Note">@item.EntryContent</span>
+                                                    </td>
+
+                                                    <td style="position: sticky; right: 0;">
+                                                        <a class="btn btn-warning" href="@Url.Action("EditClientEntry", new { id = item.IndividualId })">
+                                                            <i class="fa-solid fa-pen-to-square"></i> <span class="d-none d-md-inline-block ms-1">Edit</span>
+                                                        </a>
+                                                    </td>
+
+                                                </tr>
+                                            }
+                                        </tbody>
+                                    </table>
+                                </div>
+                            }
+                            else
+                            {
+                                <div class="alert alert-dark">No events were found.</div>
+                            }
+                        </div>
+                    </div>
+
+                    @*<div class="tab-pane fade" id="stores" role="tabpanel" aria-labelledby="stores-tab">
+                        <h3 class="text-center">Comments</h3>
+                        <div class="form-horizontal w-75 mx-auto flex-row row">
+                            <div class="col-12 col-md-6 mb-2">
+                                @Html.LabelFor(model => model.FirstName, htmlAttributes: new { @class = "control-label" })
+                                @Html.EditorFor(model => model.FirstName, new { htmlAttributes = new { @class = "form-control" } })
+                                @Html.ValidationMessageFor(model => model.FirstName, "", new { @class = "text-danger" })
+                            </div>
+
+                            <div class="col-12 col-md-6 mb-2">
+                                @Html.LabelFor(model => model.LastName, htmlAttributes: new { @class = "control-label" })
+                                @Html.EditorFor(model => model.LastName, new { htmlAttributes = new { @class = "form-control" } })
+                                @Html.ValidationMessageFor(model => model.LastName, "", new { @class = "text-danger" })
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="tab-pane fade" id="stores" role="tabpanel" aria-labelledby="stores-tab">
+                        <h3 class="text-center">Change Individual ID</h3>
+                        <div class="form-horizontal w-75 mx-auto flex-row row">
+                            <div class="col-12 col-md-6 mb-2">
+                                @Html.LabelFor(model => model.FirstName, htmlAttributes: new { @class = "control-label" })
+                                @Html.EditorFor(model => model.FirstName, new { htmlAttributes = new { @class = "form-control" } })
+                                @Html.ValidationMessageFor(model => model.FirstName, "", new { @class = "text-danger" })
+                            </div>
+
+                            <div class="col-12 col-md-6 mb-2">
+                                @Html.LabelFor(model => model.LastName, htmlAttributes: new { @class = "control-label" })
+                                @Html.EditorFor(model => model.LastName, new { htmlAttributes = new { @class = "form-control" } })
+                                @Html.ValidationMessageFor(model => model.LastName, "", new { @class = "text-danger" })
+                            </div>
+                        </div>
+                    </div>*@
+
+                </div>
+            </div>
+
+            <div class="d-flex flex-row justify-content-center my-4">
+                <a href="@Url.Action("ClientProfile")" class="btn btn-secondary mx-3">
+                    <i class="fa-solid fa-times me-2"></i> Cancel
+                </a>
+                <button type="submit" class="btn btn-success mx-3">
+                    <i class="fa-solid fa-plus me-2"></i> Submit
+                </button>
+            </div>
+
+        </form>
+    </div>
+</div>
+
+@*<script>
+
+        $(document).ready(function () {
+            // #region Rate / Code Logic
+            $(document).on("input", "#regCodeDropdown", function () {
+                $("#regRateInput").prop("disabled", !!$(this).val());
+            });
+
+            $(document).on("input", "#regRateInput", function () {
+                $("#regCodeDropdown").prop("disabled", !!$(this).val());
+            });
+
+            $(document).on("input", "#otCodeDropdown", function () {
+                $("#otRateInput").prop("disabled", !!$(this).val());
+            });
+
+            $(document).on("input", "#otRateInput", function () {
+                $("#otCodeDropdown").prop("disabled", !!$(this).val());
+            });
+
+            $(document).on("input", "#sundayCodeDropdown", function () {
+                $("#sundayRateInput").prop("disabled", !!$(this).val());
+            });
+
+            $(document).on("input", "#sundayRateInput", function () {
+                $("#sundayCodeDropdown").prop("disabled", !!$(this).val());
+            });
+
+            $(document).on("input", "#bonusCodeDropdown", function () {
+                $("#bonusRateInput").prop("disabled", !!$(this).val());
+            });
+
+            $(document).on("input", "#bonusRateInput", function () {
+                $("#bonusCodeDropdown").prop("disabled", !!$(this).val());
+            });
+
+            $(document).on("input", "#dotCodeDropdown", function () {
+                $("#dotRateInput").prop("disabled", !!$(this).val());
+            });
+
+            $(document).on("input", "#dotRateInput", function () {
+                $("#dotCodeDropdown").prop("disabled", !!$(this).val());
+            });
+
+            $(document).on("input", "#holidayCodeDropdown", function () {
+                $("#holidayRateInput").prop("disabled", !!$(this).val());
+            });
+
+            $(document).on("input", "#holidayRateInput", function () {
+                $("#holidayCodeDropdown").prop("disabled", !!$(this).val());
+            });
+            // #endregion
+        })
+    </script>*@

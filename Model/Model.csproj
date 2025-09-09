@@ -58,7 +58,9 @@
     <Compile Include="Entities\ClientEntries.cs" />
     <Compile Include="Entities\Diagnosis.cs" />
     <Compile Include="Entities\Login.cs" />
+    <Compile Include="Entities\Payees.cs" />
     <Compile Include="Entities\ServiceDetails.cs" />
+    <Compile Include="Entities\ServiceMaster.cs" />
     <Compile Include="Entities\Staff.cs" />
     <Compile Include="UserRoles.cs" />
     <Compile Include="ValidationError.cs" />

@@ -9,12 +9,15 @@ namespace Model
 {
     public class Client
     {
+        [Required]
         [Display(Name = "Individual Id")]
         public string IndividualId { get; set; }
 
+        [Required]
         [Display(Name = "Last Name")]
         public string LastName { get; set; }
 
+        [Required]
         [Display(Name = "First Name")]
         public string FirstName { get; set; }
 

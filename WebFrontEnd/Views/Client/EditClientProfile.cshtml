@@ -25,7 +25,7 @@
 
             @Html.HiddenFor(model => model.IndividualId)
 
-            <div class="w-75 mx-auto">
+            <div class="w-100 mx-auto">
 
                 <ul class="nav nav-tabs mb-3" id="employeeTabs" role="tablist">
                     <li class="nav-item" role="presentation">
@@ -58,7 +58,7 @@
                     <div class="tab-pane fade show active" id="personal-info" role="tabpanel" aria-labelledby="personal-tab">
                         @*<h3 class="text-center">Client Profile</h3>*@
 
-                        <div class="form-horizontal w-75 mx-auto flex-row row">
+                        <div class="form-horizontal w-100 mx-auto flex-row row">
                             <div class="col-12 col-md-6 mb-2">
                                 @Html.LabelFor(model => model.LastName, htmlAttributes: new { @class = "control-label" })
                                 @Html.EditorFor(model => model.LastName, new { htmlAttributes = new { @class = "form-control" } })
@@ -155,7 +155,7 @@
                     <div class="tab-pane fade" id="rates-codes" role="tabpanel" aria-labelledby="rates-tab">
                         <h3 class="text-center">Service Info</h3>
 
-                        <div class="form-horizontal w-75 mx-auto flex-row row">
+                        <div class="form-horizontal w-100 mx-auto flex-row row">
 
                             @if (ViewBag.ServiceDetails.Count > 0)
                             {
@@ -222,7 +222,11 @@
 
 
                                                     <td style="position: sticky; right: 0;">
-                                                        <a class="btn btn-warning" href="@Url.Action("EditServiceDetails", new { id = item.IndividualId })">
+                                                        <a class="btn btn-warning" href="@Url.Action("EditServiceDetails", new {
+                                                                servID = item.ServiceId,
+                                                                indID = item.IndividualId,
+                                                                reqID = item.RequisitionId
+                                                            })">
                                                             <i class="fa-solid fa-pen-to-square"></i> <span class="d-none d-md-inline-block ms-1">View/Edit</span>
                                                         </a>
                                                     </td>
@@ -242,7 +246,7 @@
                     </div>
                     <div class="tab-pane fade" id="misc-info" role="tabpanel" aria-labelledby="misc-tab">
                         @*<h3 class="text-center">Notes</h3>*@
-                        <div class="form-horizontal w-75 mx-auto flex-row row">
+                        <div class="form-horizontal w-100 mx-auto flex-row row">
 
                             @if (ViewBag.ClientsEntriesNotes.Count > 0)
                             {
@@ -286,7 +290,7 @@
                     </div>
                     <div class="tab-pane fade" id="stores" role="tabpanel" aria-labelledby="stores-tab">
                         @*<h3 class="text-center">Events</h3>*@
-                        <div class="form-horizontal w-75 mx-auto flex-row row">
+                        <div class="form-horizontal w-100 mx-auto flex-row row">
 
                             @if (ViewBag.ClientsEntriesEvent.Count > 0)
                             {
